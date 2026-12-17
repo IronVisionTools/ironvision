@@ -263,3 +263,13 @@ h3{font-size:clamp(20px,2vw,28px)}
 html[lang=tr] .wcard.wen,html[lang=en] .wcard.wtr{display:none}
 .wall{margin-top:22px}
 .wcard img{height:auto}
+
+/* 17.12.2026: Hakkında bölümünde kurucu fotoğrafı */
+.kurucu-sira{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,3vw,36px);align-items:start;margin-top:14px}
+.kurucu-sira>div>p:first-child{margin-top:0}
+.kurucu{margin:0;border:1px solid var(--line);background:rgba(3,6,14,.5)}
+.kurucu img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.kurucu figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;font-family:var(--mono);font-size:12px}
+.kurucu strong{font-weight:600;color:var(--fg)}
+.kurucu span{color:var(--dim)}
+@media (max-width:760px){.kurucu-sira{grid-template-columns:1fr}.kurucu{max-width:220px}}

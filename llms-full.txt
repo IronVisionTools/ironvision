@@ -1,6 +1,6 @@
 # IRON VISION tools - full details
 
-IRON VISION tools is a software startup based in Turkiye (since April 2026), founded by Erdemir Igiz (solo founder). It builds AI tools that take over the repetitive load of running a business. The company does the setup, the product runs on the customer's side, and customer data stays with the customer (it is deleted from IRON VISION systems on request). Website: https://ironvisiontools.com (Turkish) and https://ironvisiontools.com/en/ (English). Contact: founder@ironvisiontools.com; replies within one business day. The company uses its own products daily before selling them and has had support from the AWS startup program.
+IRON VISION tools is a software startup based in Turkiye (since April 2026), founded by Erdemir Igiz (solo founder). It builds AI products for businesses. Its main product is a voice agent that answers a store's phone and takes orders. The company handles the entire setup; customer data is deleted from IRON VISION systems on request. Website: https://ironvisiontools.com (Turkish) and https://ironvisiontools.com/en/ (English). Contact: founder@ironvisiontools.com; replies within one business day. The company uses what it builds in its own work first. It is a member of AWS Activate and a recipient of AWS startup credits, and welcomes conversations with venture funds, accelerators and incubators that are Activate Providers.
 
 ## How working with IRON VISION goes
 1. Send an e-mail or the contact form; the first call takes 20-30 minutes and is mostly listening to what the business does.
@@ -9,6 +9,9 @@ IRON VISION tools is a software startup based in Turkiye (since April 2026), fou
 No contract or setup fee is requested up front.
 
 ## Products
+### Voice agent (main product; set up on request)
+Answers a store's phone, handles questions about products, prices and opening hours, takes the order, creates it in the store and sends the payment link by e-mail or SMS. Recognizes returning customers by phone number, transfers calls that need a person to the team and sends a short summary of the calls every morning. Built in the customer's own accounts; IRON VISION handles the entire setup.
+
 ### VyroN Agents OS (live; used daily by the company itself)
 An automation system that takes over repetitive work. Agents scan the inbox, produce a daily summary (for example a 7 am summary every morning), take and verify backups (including opening and testing them), track cost, and watch disk, errors and delays 24/7 with alerts. Commands can be sent from Telegram; agents can also do browser automation (fill forms, pull data, take screenshots). More than 10 micro-apps run inside it, such as watchdogs, a backup verifier, a voice bridge, email and appointment pipelines, a site-production line and a semantic search engine. Set up per business; deployment takes 2-4 weeks. Live demo with guest sign-in and synthetic data: https://demo.ironvisiontools.com/
 

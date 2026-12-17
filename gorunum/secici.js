@@ -48,6 +48,8 @@
       });
       var dl = d.querySelectorAll('a[data-demo]');
       for (var i = 0; i < dl.length; i++) dl[i].href = en ? '/en/#contact' : '/#contact';
+      var hk = d.querySelectorAll('a[data-hk]');
+      for (var k = 0; k < hk.length; k++) hk[k].href = en ? '/en/hakkinda.html' : '/hakkinda.html';
     }
     upd();
     try { new MutationObserver(upd).observe(de, { attributes: true, attributeFilter: ['lang', 'data-lang'] }); } catch (e) {}

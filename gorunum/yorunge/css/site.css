@@ -225,3 +225,13 @@ html.dyn .stages,html.dyn .hud,html.dyn .rail,html.dyn .scrollhint{transition:op
 html.dyn:not(.introdone) .stages,html.dyn:not(.introdone) .hud,html.dyn:not(.introdone) .rail,html.dyn:not(.introdone) .scrollhint{opacity:0!important}
 html[data-lang=tr] .work.wen,html[data-lang=en] .work.wtr{display:none}
 .wall{margin:20px 0 0}.wall a{font-weight:600;text-decoration:none}
+
+/* 17.12.2026: Hakkında bölümünde kurucu fotoğrafı */
+.kurucu-yan{display:grid;gap:12px;align-content:start;width:100%;max-width:300px;justify-self:end}
+.kurucu-yan .facts{width:100%}
+.kurucu{margin:0;width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(10,16,32,.5)}
+.kurucu img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.kurucu figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px;font-size:14px}
+.kurucu strong{color:var(--ink);font-weight:600}
+.kurucu figcaption>span{color:var(--dim)}
+@media (max-width:860px){.kurucu-yan{max-width:none;justify-self:stretch}.kurucu{max-width:220px}}

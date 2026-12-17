@@ -1,0 +1,27 @@
+/* 17.12.2026: Hakkında bölümünde kurucu fotoğrafı ve alttaki üç bilgi kutusu */
+.kurucu-kart{position:relative;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);max-width:300px}
+.kurucu-kart img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.kurucu-kart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;font-family:'Space Grotesk',Arial,sans-serif}
+.kurucu-kart strong{font-size:17px;font-weight:600;color:var(--txt)}
+.kurucu-kart span{font-size:14px;color:var(--dim)}
+.kurucu-kutular{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+.kurucu-kutular .kutucuk{margin:0}
+@media (min-width:900px){
+.hakkinda-in.kurucu-duzen{align-items:start}
+.hakkinda-in.kurucu-duzen>div:last-child{position:static;align-self:start;margin-top:-118px}
+.kurucu-duzen .kurucu-kart{margin-left:auto}
+.kurucu-kutular{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:899px){.kurucu-duzen>div:last-child{order:-1}.kurucu-duzen .kurucu-kart{max-width:220px}}
+/* uzun Hakkında sayfası */
+.hk-metin h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;text-transform:uppercase;font-size:clamp(22px,3vw,30px);margin:40px 0 16px}
+.hk-metin h2:first-child{margin-top:0}
+.hk-metin p{font-family:'Space Grotesk',Arial,sans-serif;font-size:16.5px;line-height:1.75;color:var(--dim);margin:0 0 16px}
+.hk-metin p a,.hk-metin li a{color:#8fb4ff}
+.hk-metin ol{margin:0 0 16px;padding:0;list-style:none;counter-reset:adim;font-family:'Space Grotesk',Arial,sans-serif}
+.hk-metin ol li{counter-increment:adim;position:relative;padding:0 0 14px 44px;font-size:16.5px;line-height:1.7;color:var(--dim)}
+.hk-metin ol li::before{content:"0" counter(adim);position:absolute;left:0;top:2px;font-size:14px;letter-spacing:.08em;color:#8fb4ff}
+.hk-metin ol strong,.hk-metin .liste strong{color:var(--txt)}
+.hk-yan .kurucu-kart{margin-bottom:14px}
+@media (max-width:899px){.hk-yan{display:contents}.hk-yan .kurucu-kart{order:-1}.hk-yan .kutucuk{order:1;margin:0}.hk-yan .kurucu-kart{max-width:220px}}
+@media (min-width:900px){.hk-yan{width:100%;max-width:300px;justify-self:end}.hk-yan .kurucu-kart{max-width:none}}

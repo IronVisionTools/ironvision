@@ -30,10 +30,8 @@
   "url": "https://ironvisiontools.com/vitrin/vitrin-08-hamam/",
   "image": "https://ironvisiontools.com/vitrin/vitrin-08-hamam/assets/og.jpg",
   "priceRange": "€€",
-  "telephone": "[PLACEHOLDER]",
-  "address": { "@type": "PostalAddress", "streetAddress": "[PLACEHOLDER]", "addressLocality": "Old Town", "addressCountry": "TR" },
-  "openingHours": "Mo-Su 09:00-22:00",
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "[PLACEHOLDER]", "reviewCount": "[PLACEHOLDER]" }
+  "address": { "@type": "PostalAddress", "addressLocality": "Old Town", "addressCountry": "TR" },
+  "openingHours": "Mo-Su 09:00-22:00"
 }
 </script>
 </head>
@@ -90,11 +88,6 @@
         <div class="hero__actions reveal">
           <a class="btn" href="#reserve">Reserve your ritual</a>
           <a class="btn btn--ghost" href="#ritual">See the five steps</a>
-        </div>
-        <div class="hero__proof reveal">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <span><b>[PLACEHOLDER]</b> guest rating · <b>[PLACEHOLDER]</b> reviews</span>
-          <span class="proof-tag">Social proof pending real data</span>
         </div>
       </div>
       <div class="gauge gauge--hero" aria-hidden="true">
@@ -184,7 +177,7 @@
       <article class="pack">
         <h3>Classic</h3>
         <p class="pack__sub">The traditional bath, unhurried.</p>
-        <div class="pack__price"><span class="cur">€</span>[PLACEHOLDER]</div>
+        <div class="pack__price" style="font-size:1.35rem">Price on request</div>
         <div class="pack__unit">per person · ~75 min</div>
         <ul class="pack__list">
           <li>Full five-step ritual</li>
@@ -198,7 +191,7 @@
         <span class="pack__flag">Most chosen</span>
         <h3>Lux</h3>
         <p class="pack__sub">The bath, plus oil massage and clay.</p>
-        <div class="pack__price"><span class="cur">€</span>[PLACEHOLDER]</div>
+        <div class="pack__price" style="font-size:1.35rem">Price on request</div>
         <div class="pack__unit">per person · ~110 min</div>
         <ul class="pack__list">
           <li>Everything in Classic</li>
@@ -211,7 +204,7 @@
       <article class="pack">
         <h3>For Two</h3>
         <p class="pack__sub">A shared private ritual, side by side.</p>
-        <div class="pack__price"><span class="cur">€</span>[PLACEHOLDER]</div>
+        <div class="pack__price" style="font-size:1.35rem">Price on request</div>
         <div class="pack__unit">total for two · ~110 min</div>
         <ul class="pack__list">
           <li>Private hararet for the two of you</li>
@@ -280,33 +273,6 @@
   </div>
 </section>
 
-<!-- ============================ SOSYAL KANIT ============================ -->
-<section class="section voices" id="voices" aria-labelledby="voicesTitle">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">In their words</p>
-      <h2 id="voicesTitle">What guests remember</h2>
-    </div>
-    <div class="voices__grid reveal-stagger">
-      <figure class="voice">
-        <span class="voice__stars" aria-hidden="true">★★★★★</span>
-        <blockquote>“[PLACEHOLDER — real guest quote once reviews are collected. Keep the warmth and the specific detail.]”</blockquote>
-        <figcaption><b>[Guest name]</b> · [City] · [Month Year]</figcaption>
-      </figure>
-      <figure class="voice">
-        <span class="voice__stars" aria-hidden="true">★★★★★</span>
-        <blockquote>“[PLACEHOLDER — a second testimonial, ideally about the ritual pace or the staff.]”</blockquote>
-        <figcaption><b>[Guest name]</b> · [City] · [Month Year]</figcaption>
-      </figure>
-      <figure class="voice">
-        <span class="voice__stars" aria-hidden="true">★★★★★</span>
-        <blockquote>“[PLACEHOLDER — a third voice, ideally from a couple or a gift recipient.]”</blockquote>
-        <figcaption><b>[Guest name]</b> · [City] · [Month Year]</figcaption>
-      </figure>
-    </div>
-    <p class="placeholder-note">Testimonials, ratings and review counts are placeholders — no invented reviews go live until real guest data is supplied.</p>
-  </div>
-</section>
 
 <!-- ============================ SSS ============================ -->
 <section class="section faq" id="faq" aria-labelledby="faqTitle">
@@ -362,6 +328,7 @@
       </ul>
     </div>
     <form class="form reveal" id="reserveForm" novalidate>
+<p class="ornek-not" style="grid-column:1/-1;flex-basis:100%;margin:0 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:14px;line-height:1.5;color:inherit"><span lang="en">This is a sample site, please don’t enter real details.</span> <span lang="tr">Örnek sitedir, gerçek bilgi yazmayın.</span></p>
       <div class="field">
         <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -416,7 +383,7 @@
     <div>
       <h4>Visit</h4>
       <ul>
-        <li>[PLACEHOLDER street], Old Town</li>
+        <li>Old Town</li>
         <li>Daily 09:00 – 22:00</li>
         <li><a href="#reserve">Reserve a ritual</a></li>
       </ul>
@@ -424,21 +391,20 @@
     <div>
       <h4>Contact</h4>
       <ul>
-        <li><a href="tel:+000000000000">[PLACEHOLDER phone]</a></li>
         <li><a href="mailto:hello@buhar-hammam.example">hello@buhar-hammam.example</a></li>
         <li><a href="rehber/">Bu site nasıl yapıldı? (TR)</a></li>
       </ul>
     </div>
     <div class="footer__legal">
       <span>© <span id="year">2026</span> TAS Hammam — fictional showcase brand by VYRON Site Fabrikası.</span>
-      <span>No real personal data. Reviews &amp; contact details are placeholders.</span>
+      <span>Sample site. No real personal data.</span>
     </div>
   </div>
 </footer>
 
 <!-- mobil yapışkan CTA -->
 <div class="mobile-cta" id="mobileCta" aria-hidden="true">
-  <div class="m-price">From <b>€[PLACEHOLDER]</b><span> · per person</span></div>
+  <div class="m-price"><b>Price on request</b></div>
   <a class="btn" href="#reserve">Reserve</a>
 </div>
 

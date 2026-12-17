@@ -215,7 +215,7 @@
     });
   }
 
-  // ---- 5) İletişim formu → ortak form motoru (app.py /api/form) ------------
+  // ---- 5) İletişim formu ------------
   const form = document.getElementById("iletisim-form");
   if (form) {
     const durumEl = document.getElementById("form-durum");

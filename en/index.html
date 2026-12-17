@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
-<script>try{var v=localStorage.getItem('ivt-gorunum');if((v==='yorunge'||v==='derin-uzay')&&!location.hash)location.replace('/gorunum/'+v+'/?lang=en')}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>try{var v=localStorage.getItem('ivt-gorunum-secim');if((v==='yorunge'||v==='derin-uzay')&&!location.hash)location.replace('/gorunum/'+v+'/?lang=en')}catch(e){}</script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>IRON VISION tools — Software and digital tools built with AI agents</title>
-<meta name="description" content="AI agents, voice control and automation: VyroN Agents OS, Voice Chief, MoyMote and social media automation. IRON VISION, based in Türkiye, sets the tools up in your business and hands them over running; request a demo and try it in your own business.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AI voice agent that answers your phone, and AI tools — IRON VISION tools</title>
+<meta name="description" content="Our voice agent answers your business phone, handles questions, takes the order and sends the payment link. Plus VyroN Agents OS, Voice Chief, MoyMote and social media automation. We do the setup.">
 <link rel="canonical" href="https://ironvisiontools.com/en/"/>
 <link rel="alternate" hreflang="tr" href="https://ironvisiontools.com/"/>
 <link rel="alternate" hreflang="en" href="https://ironvisiontools.com/en/"/>
 <link rel="alternate" hreflang="x-default" href="https://ironvisiontools.com/en/"/>
 <meta property="og:site_name" content="IRON VISION">
-<meta property="og:title" content="IRON VISION tools — Software and digital tools built with AI agents">
-<meta property="og:description" content="Agents, voice control and automation: VyroN Agents OS, Voice Chief, MoyMote, social media automation. Delivered installed and running; request a demo and try it in your own business.">
+<meta property="og:title" content="AI voice agent that answers your phone, and AI tools — IRON VISION tools">
+<meta property="og:description" content="The phone rings, the agent answers: it handles questions, takes the order and sends the payment link. We do all of the setup; request a demo and call it yourself.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ironvisiontools.com/en/">
 <meta property="og:image" content="https://ironvisiontools.com/assets/img/og-uzay.jpg">
@@ -20,8 +22,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IRON VISION tools — Software and digital tools built with AI agents">
-<meta name="twitter:description" content="Agents, voice control and automation: AI that settles into your business, installed and running.">
+<meta name="twitter:title" content="AI voice agent that answers your phone, and AI tools — IRON VISION tools">
+<meta name="twitter:description" content="The phone rings, the agent answers: it handles questions, takes the order and sends the payment link. We do all of the setup; request a demo and call it yourself.">
 <meta name="twitter:image" content="https://ironvisiontools.com/assets/img/og-uzay.jpg">
 <link rel="icon" type="image/png" href="../assets/goz-logo.png">
 <link rel="apple-touch-icon" href="../assets/goz-logo.png">
@@ -39,6 +41,7 @@
 <link rel="stylesheet" href="../assets/css/sis.css?v=0810p">
 <link rel="stylesheet" href="../assets/css/sesli-ajan.css">
 <link rel="stylesheet" href="../assets/css/kurucu.css">
+<link rel="stylesheet" href="/assets/css/ust-menu.css">
 <script id="baslik-onizleme">(function(){var d=document.documentElement,o=["michroma","syncopate","exo2"],f=new URLSearchParams(location.search).get("font");d.setAttribute("data-baslik",o.indexOf(f)>-1?f:"michroma")})()</script>
 <script type="application/ld+json">
 {
@@ -52,7 +55,9 @@
       "logo": "https://ironvisiontools.com/assets/goz-logo.png",
       "description": "A team based in Türkiye building AI tools for businesses that actually run.",
       "foundingDate": "2026-04",
-      "founder": {"@type": "Person", "name": "Erdemir İğiz", "jobTitle": "Founder", "email": "founder@ironvisiontools.com"},
+      "founder": {
+        "@id": "https://ironvisiontools.com/#kurucu"
+      },
       "email": "founder@ironvisiontools.com",
       "address": {
         "@type": "PostalAddress",
@@ -61,7 +66,20 @@
       "sameAs": [
         "https://github.com/IronVisionTools",
         "https://moymote.com/"
-      ]
+      ],
+      "alternateName": "IronVision Tools"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ironvisiontools.com/#kurucu",
+      "name": "Erdemir İğiz",
+      "jobTitle": "Founder",
+      "image": "https://ironvisiontools.com/assets/kurucu.jpg",
+      "url": "https://ironvisiontools.com/en/hakkinda.html",
+      "email": "founder@ironvisiontools.com",
+      "worksFor": {
+        "@id": "https://ironvisiontools.com/#org"
+      }
     },
     {
       "@type": "WebSite",
@@ -80,7 +98,7 @@
       "@type": "WebPage",
       "@id": "https://ironvisiontools.com/en/#page",
       "url": "https://ironvisiontools.com/en/",
-      "name": "IRON VISION tools — Software and digital tools built with AI agents",
+      "name": "AI voice agent that answers your phone, and AI tools — IRON VISION tools",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ironvisiontools.com/#site"
@@ -88,42 +106,55 @@
       "about": {
         "@id": "https://ironvisiontools.com/#org"
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ironvisiontools.com/en/#sesli-ajan",
+      "name": "Voice Agent",
+      "serviceType": "AI voice agent setup for business phones",
+      "description": "A voice agent that answers a business phone: it handles questions about products, services and opening hours, takes the order and creates it in the store, sends the payment link and passes the call to the team when a person is needed. Built to order in the customer’s own accounts.",
+      "url": "https://ironvisiontools.com/en/#sesli-ajan",
+      "provider": {
+        "@id": "https://ironvisiontools.com/#org"
+      }
     }
   ]
 }
-  </script>
+</script>
 </head>
 <body class="font-body-md text-text-primary antialiased relative min-h-screen flex flex-col bg-background">
 
 <!-- TOP BAR -->
-<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-border-subtle flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto left-0 right-0">
-<a class="marka" href="/en/">
-<img alt="" class="marka-logo" src="../assets/goz-logo-104.webp" width="52" height="52"/>
-<span class="marka-yazi">
-<span class="marka-ad"><span class="iron">IRON</span> <span class="vision">VISION</span></span>
-<span class="marka-tools">tools</span>
-</span>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#products">Products</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#tryon">Try-On</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="/en/blog/">Blog</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#about">About</a>
-</div>
-<div class="flex items-center gap-3">
-<a href="/" aria-label="Türkçe'ye geç" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;display:inline-block">TR</a>
-<a class="hidden md:inline-flex px-6 py-2 bg-text-primary text-background rounded-full font-label-caps hover:bg-primary-container hover:text-text-primary transition-colors uppercase" href="#contact">Request Demo</a>
-<button class="nav-toggle" type="button" id="nav-ac" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobil"><span></span></button>
-</div>
-</nav>
-<div class="nav-mobil" id="nav-mobil">
+<header class="um">
+<div class="um-ic">
+<a class="um-marka" href="/en/" aria-label="IRON VISION tools — home"><img src="/assets/goz-logo-104.webp" width="44" height="44" alt=""><span class="um-yazi"><span class="um-ad">IRON <i>VISION</i></span><span class="um-tools">tools</span></span></a>
+<nav class="um-bag" aria-label="Main menu">
+<a href="#sesli-ajan">Voice Agent</a>
 <a href="#products">Products</a>
-<a href="#tryon">Try-On</a>
+<a href="#nasil">How It Works</a>
 <a href="/en/blog/">Blog</a>
-<a href="#about">About</a>
-<a href="#contact">Request Demo</a>
-<a href="/">Türkçe</a>
+<a href="/en/hakkinda.html">About</a>
+</nav>
+<div class="um-sag">
+<a class="um-dil" href="/" hreflang="tr" lang="tr" aria-label="Türkçeye geç">TR</a>
+<a class="um-demo" href="#contact">Request a Demo</a>
+<button class="um-ac" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="um-panel"><span></span></button>
 </div>
+</div>
+<nav class="um-panel" id="um-panel" aria-label="Mobile menu">
+<a href="#sesli-ajan">Voice Agent</a>
+<a href="#agentos">VyroN Agents OS</a>
+<a href="#sesli-sef">Voice Chief</a>
+<a href="#moymote">MoyMote</a>
+<a href="#sosyal-medya">Social media automation</a>
+<a href="#nasil">How It Works</a>
+<a href="/en/blog/">Blog</a>
+<a href="/en/hakkinda.html">About</a>
+<a href="/" hreflang="tr" lang="tr">Türkçe</a>
+<div data-gorunum-yeri></div>
+<a class="um-demo" href="#contact">Request a Demo</a>
+</nav>
+</header>
 
 <!-- HERO -->
 <header class="hero">
@@ -138,7 +169,7 @@
 </div>
 <p class="hero-not gir">Based in Türkiye · since April 2026 · we handle the setup</p>
 <div class="hero-serit gir">
-<b><a href="#sesli-ajan">Voice Agent</a></b><b><a href="#agentos">VyroN Agents OS</a></b><b><a href="#sesli-sef">Voice Chief</a></b><b><a href="#moymote">MoyMote</a></b><b><a href="#sosyal-medya">Social media automation</a></b><b><a href="#tryon">Try-On</a></b>
+<b><a href="#sesli-ajan">Voice Agent</a></b><b><a href="#agentos">VyroN Agents OS</a></b><b><a href="#sesli-sef">Voice Chief</a></b><b><a href="#moymote">MoyMote</a></b><b><a href="#sosyal-medya">Social media automation</a></b>
 </div>
 </div>
 </header>
@@ -256,7 +287,7 @@
 <div class="kurulum-slot" data-video="agentos"></div>
 <a class="btn btn-1" href="https://demo.ironvisiontools.com/" target="_blank" rel="noopener">Try the live demo</a>
 <p style="font-size:.85em;opacity:.75;margin:8px 0 16px">Opens with guest sign-in, nothing to install</p>
-<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS%20intro%20call">Book an intro call</a>
+<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS">Ask for a written walkthrough</a>
 </div>
 </div>
 <div class="wrap sema-genis">
@@ -358,6 +389,7 @@
 <div class="alt-dal" id="video-otomasyonu">
 <span class="alt-dal-etiket">Sub-branch</span>
 <h4>Video automation</h4>
+<span class="rozet bekleme"><span class="nokta"></span>Coming soon · in development</span>
 <p>The video branch of the same flow: you just give a topic; the tool writes a script from it, records a voiceover, edits the video and publishes it along with the caption. It produces anything from short vertical videos to 40-minute long-form content.</p>
 <div class="gorsel-kutu">
 <img src="../assets/img/icerik-otomasyonu-akis-en.svg" width="980" height="200" loading="lazy" decoding="async" alt="Flow diagram: a topic is given, a script is written, a voiceover is recorded, the video is edited, and it is published on TikTok, Instagram or YouTube">
@@ -368,23 +400,18 @@
 </div>
 </div>
 </article>
-</section>
-
-<!-- TRY-ON -->
-<section class="yakinda" id="tryon" data-sis="tryon">
+<!-- Try-On: geliştirme aşamasında, küçük kart -->
+<div class="wrap">
+<aside class="tryon-kart gir" id="tryon">
 <a id="coming-soon" aria-hidden="true"></a>
-<div class="wrap serit-in">
-<div class="serit-metin gir">
-<span class="rozet bekleme"><span class="nokta"></span>Coming soon · in development</span>
-<h3 class="urun-bas"><img class="urun-ikon" src="../assets/img/uzay/ikon/tryon.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span>Try-On — see the clothes on yourself before you buy</span></h3>
-<p>A "try it on" button for boutiques and small e-commerce sites: the customer sees the item on their own photo before buying. The goal is fewer returns and a more confident customer.</p>
-<ul class="liste">
-<li>We've shown the technology works in our own tests.</li>
-<li>A live version running on a client's site does not exist yet.</li>
-<li>First target: boutiques and small shops selling women's clothing.</li>
-</ul>
-<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=Try-On%20notify%20me">Let me know when it's ready</a>
+<img src="../assets/img/uzay/ikon/tryon.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+<div>
+<span class="rozet bekleme"><span class="nokta"></span>In development</span>
+<h3>Try-On</h3>
+<p>A "try it on" button for boutiques and small e-commerce sites: the customer sees the item on their own photo before buying. No client site runs it live yet.</p>
+<a href="mailto:founder@ironvisiontools.com?subject=Try-On%20notify%20me">Let me know when it's ready</a>
 </div>
+</aside>
 </div>
 </section>
 
@@ -442,11 +469,11 @@
 </div>
 <div class="adimlar">
 <div class="adim gir"><div class="no">01</div><h3>Request a demo</h3>
-<p>Fill in the form below or just send an email. We reply within one business day; the first call takes 20-30 minutes and is mostly us listening to what you do.</p></div>
+<p>Fill in the form below or just send an email. We reply within one business day with a written walkthrough or a short video of the product that fits you.</p></div>
 <div class="adim gir"><div class="no">02</div><h3>Try it in your own business</h3>
-<p>We do the setup, you don't need to touch anything technical. With VyroN Agents OS we hand over one task first and look at the result together; MoyMote comes with a 7-day free trial.</p></div>
+<p>We do the setup, you don't need to touch anything technical. For the voice agent we send you a number: you call it, ask your questions and hear how it answers. With VyroN Agents OS we hand over one task first and look at the result together; MoyMote comes with a 7-day free trial.</p></div>
 <div class="adim gir"><div class="no">03</div><h3>If you like it, we talk</h3>
-<p>If you don't, there's no obligation and we shut it down. Your data stays with you; we delete it from our systems entirely if you want. We only talk price after you've seen it work.</p></div>
+<p>If you don't, there's no obligation and we shut it down. With VyroN Agents OS your data stays with you, and we delete it from our systems entirely if you want. We set up the voice agent in your own accounts; calls pass through the phone and voice services you use. We only talk price after you've seen it work.</p></div>
 </div>
 </div>
 </section>
@@ -526,6 +553,7 @@
 <a class="text-text-muted hover:text-primary-container transition-colors opacity-80 hover:opacity-100" href="/en/contact/">Contact</a>
 </div>
 </div>
+<div class="ivt-gs-alt" data-gorunum-yeri></div>
 </footer>
 
 <!-- lightbox: click an image to open it full screen (no library) -->
@@ -605,20 +633,6 @@
   });
 })();
 
-/* mobile menu */
-(function () {
-  var b = document.getElementById('nav-ac'), m = document.getElementById('nav-mobil');
-  if (!b || !m) return;
-  b.addEventListener('click', function () {
-    var acik = m.classList.toggle('acik');
-    b.setAttribute('aria-expanded', acik ? 'true' : 'false');
-    b.setAttribute('aria-label', acik ? 'Close menu' : 'Open menu');
-  });
-  m.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { m.classList.remove('acik'); b.setAttribute('aria-expanded', 'false'); }
-  });
-})();
-
 /* Sesli Şef: play/stop the sample conversation (no autoplay) */
 (function () {
   var btn = document.getElementById('sesli-sef-oynat'), audio = document.getElementById('sesli-sef-audio');
@@ -671,4 +685,5 @@ window.addEventListener('load', function () {
 <script src="/js/moymote-urun.js" defer></script>
 <script src="/assets/js/kurulum.js?v=k3" defer></script>
 <script src="/gorunum/secici.js" defer></script>
+<script src="/assets/js/ust-menu.js" defer></script>
 </body></html>

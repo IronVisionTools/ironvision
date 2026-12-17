@@ -8,14 +8,12 @@
 [data-sis="sesli-sef"]{--sis-1:196,146,20;--sis-2:244,194,60; --sis-x:28%; --sis-k:1.15} /* hardal sarisi */
 [data-sis="moymote"]  {--sis-1:22,108,132; --sis-2:56,170,190; --sis-x:30%; --sis-k:1}  /* koyu celik mavisi / camgobegi */
 [data-sis="sosyal"]   {--sis-1:100,58,168; --sis-2:150,104,222;--sis-x:70%; --sis-k:1}  /* koyu mor / eflatun */
-[data-sis="tryon"]    {--sis-1:222,76,144; --sis-2:255,148,200;--sis-x:70%; --sis-k:.9} /* pembe */
 [data-sis="whatsapp"] {--sis-1:20,126,92;  --sis-2:60,184,140; --sis-x:70%; --sis-k:1}  /* (opsiyonel) koyu zumrut */
 
 /* ===== eski bolum sisi ezildi ===== */
 /* [sis 08.10] eski kural ezildi: cila.css `#urunler article.serit::before/::after` (700px bloklu maske, radial sis) ve
    cila2 `.yakinda::before/::after` — data-sis tasiyan bolumlerde kapali; kuralin kendisi cila.css'te duruyor (geri alma: bu blogu sil) */
 #urunler article.serit[data-sis]::before,#urunler article.serit[data-sis]::after,
-.yakinda[data-sis]::before,.yakinda[data-sis]::after,
 [data-sis]::before,[data-sis]::after,
 #urunler:has([data-sis])::before,#urunler:has([data-sis])::after{content:none!important;display:none!important} /* [sis 08.10] #urunler bolum-duzeyi mavi sis (cila.css satir ~14-24) de kapali: bolgeler kendi renginde */
 /* zemin boyanmaz: data-sis bolumlerinin kendisi/ustu duz renk almaz */

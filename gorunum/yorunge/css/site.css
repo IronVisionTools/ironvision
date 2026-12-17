@@ -14,26 +14,21 @@
   --f-brand:"Black Ops One","Space Grotesk",sans-serif;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color-scheme:dark;scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:88px;background:var(--bg);color-scheme:dark;scroll-behavior:auto;-webkit-text-size-adjust:100%}
 html.rm{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--ice)}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:4px}
-.skip{position:fixed;left:8px;top:-60px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+.skip{position:fixed;left:8px;top:-60px;z-index:130;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
 .skip:focus{top:8px}
 html[data-lang=tr] .en,html[data-lang=en] .tr{display:none!important}
 
-/* ---------- üst çubuk ---------- */
-.top{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut);pointer-events:none;background:linear-gradient(#02030acc,#02030a00)}
-.top>*{pointer-events:auto}
+/* ---------- marka (alt bilgi) + düğmeler; üst menü: /assets/css/ust-menu.css ---------- */
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand img{width:34px;height:34px;border-radius:50%}
 .wm{font-family:var(--f-brand);letter-spacing:.12em;font-size:15px;line-height:1;white-space:nowrap}
 .wm b{font-weight:400}.wm i{font-style:normal;color:var(--ice);font-size:.8em;letter-spacing:.2em;text-transform:lowercase}
-.topnav{display:flex;gap:10px;align-items:center}
-.lang{font:600 12px var(--f-tech);color:var(--ink);background:rgba(10,16,32,.6);border:1px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(8px)}
-.lang:hover{border-color:var(--ice)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--f-body);text-decoration:none;border-radius:99px;padding:13px 20px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;color:var(--ink);background:none}
 .btn-1{background:linear-gradient(180deg,#e9f3ff,#a9cdee);color:#04101f}
 .btn-1:hover{transform:translateY(-1px);background:#fff}
@@ -117,7 +112,6 @@ html.dyn .scrollhint span{width:1px;height:34px;background:linear-gradient(var(-
 
 .satlabel{opacity:0;position:absolute;left:0;top:0;pointer-events:auto;font:500 12px/1 var(--f-body);color:var(--ink);background:rgba(8,14,30,.66);border:1px solid rgba(160,200,255,.3);border-radius:99px;padding:8px 13px 8px 11px;display:flex;gap:8px;align-items:center;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap;will-change:transform;transition:opacity .35s,border-color .2s,background .2s}
 .satlabel::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px var(--ice)}
-.satlabel.soon::before{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .satlabel:hover,.satlabel:focus-visible,.satlabel.mag{border-color:var(--ice);background:rgba(20,40,80,.8)}
 .nl{position:absolute;left:0;top:0;background:rgba(2,3,10,.62);padding:3px 7px;border-radius:6px;font:400 10px/1.2 var(--f-tech);letter-spacing:.1em;text-transform:uppercase;color:#cfeaff;white-space:nowrap;will-change:transform;opacity:0;text-shadow:0 0 10px rgba(2,3,10,.9)}
 .nl::before{content:"";display:block;width:1px;height:14px;background:var(--ice);margin:0 0 4px 3px;opacity:.7}
@@ -153,6 +147,12 @@ html.dyn:not(.hdr) .top{opacity:0}
 .shot img{border-radius:10px;width:100%;object-fit:cover}
 .shot.tall img{max-height:420px;width:auto;margin:0 auto}
 .shot figcaption{font-size:13px;color:var(--dim);margin:10px 4px 2px}
+.tryon{display:flex;gap:16px;align-items:flex-start;max-width:720px;margin:28px 0 0;padding:20px 22px;border:1px dashed var(--line);border-radius:16px;background:rgba(10,16,32,.5)}
+.tryon img{border-radius:12px;flex:none}
+.tryon .badge{margin-bottom:8px!important}
+.tryon h3{margin:0 0 4px;font-size:19px}
+.tryon p{margin:0 0 6px;font-size:14.5px;color:var(--mut)}
+.tryon div>a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .steps li{border-top:1px solid var(--line);padding-top:18px}
 .steps .n{font:400 12px var(--f-tech);color:var(--amber);letter-spacing:.2em}
@@ -175,7 +175,6 @@ html.dyn:not(.hdr) .top{opacity:0}
 /* statik (WebGL yok / reduced-motion) */
 html:not(.dyn) .stage{border-top:0}
 html:not(.dyn) .stage:not(:first-child) .panel{max-width:760px}
-html:not(.dyn) .top{opacity:1}
 
 /* çıplak (ekran çekimi için) */
 

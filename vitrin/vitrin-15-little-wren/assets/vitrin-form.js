@@ -1,10 +1,8 @@
 /*!
  * vitrin-form.js — VYRON vitrin siteleri ortak form göndericisi.
  *
- * NEDEN VAR (02.09.2026 denetimi, bulgu S-1): 13 vitrin sitesinin formu yalnız
- * e.preventDefault() çağırıp "teşekkürler" gösteriyordu; talep hiçbir yere
- * düşmüyordu. Bu dosya formu gerçek uç noktaya bağlar ve **2xx gelmedikçe
- * ASLA teşekkür etmez** — hata durumunda kullanıcıya doğrudan e-posta yolu verir.
+ * Formu gerçek uç noktaya bağlar ve **2xx gelmedikçe ASLA teşekkür etmez**:
+ * hata durumunda kullanıcıya doğrudan e-posta yolu verir.
  *
  * Sayfanın kendi submit dinleyicisi capture aşamasında kesilir
  * (stopImmediatePropagation) — yani eski sahte "teşekkürler" akışı çalışmaz.

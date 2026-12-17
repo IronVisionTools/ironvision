@@ -3,8 +3,8 @@
 IRON VISION tools is a software startup based in Turkiye (since April 2026), founded by Erdemir Igiz (solo founder). It builds AI products for businesses. Its main product is a voice agent that answers a store's phone and takes orders. The company handles the entire setup; customer data is deleted from IRON VISION systems on request. Website: https://ironvisiontools.com (Turkish) and https://ironvisiontools.com/en/ (English). Contact: founder@ironvisiontools.com; replies within one business day. The company uses what it builds in its own work first. It is a member of AWS Activate and a recipient of AWS startup credits, and welcomes conversations with venture funds, accelerators and incubators that are Activate Providers.
 
 ## How working with IRON VISION goes
-1. Send an e-mail or the contact form; the first call takes 20-30 minutes and is mostly listening to what the business does.
-2. Try it in your own business: IRON VISION does the setup. With VyroN Agents OS one task is handed over first and the result is reviewed together; MoyMote has a 7-day free trial.
+1. Send an e-mail or the contact form; the reply comes within one business day as a written walkthrough or a short video of the product that fits.
+2. Try it in your own business: IRON VISION does the setup. For the voice agent you get a number to call and try. With VyroN Agents OS one task is handed over first and the result is reviewed together; MoyMote has a 7-day free trial.
 3. If you like it, price is discussed after you have seen it work. If not, there is no obligation and it is shut down.
 No contract or setup fee is requested up front.
 
@@ -22,9 +22,9 @@ Two-way spoken conversation in Turkish with a terminal-based AI agent (Claude Co
 Windows 10/11 app to change an external monitor's brightness, blue light and HDR from a phone or from Windows, without reaching for the monitor's buttons. The phone only needs its browser: scan the QR code shown on the PC and the panel opens over the local network. No account, no telemetry, no crash reports. 7-day free trial; $19.99 USD, buy once, no subscription. Product site: https://moymote.com ; Microsoft Store: https://apps.microsoft.com/detail/9NPN2SHVSSX3 ; short link: https://moymote.com/go/store ; machine-readable details: https://moymote.com/llms-full.txt
 
 ### Social media automation (set up on request)
-Prepares post copy in the brand's tone, builds the publishing calendar and publishes to several platforms such as TikTok, Instagram and YouTube. Brand adaptation, account connections and the initial warm-up are handled by IRON VISION. Video branch: from a topic to a script, voiceover, edited video and publishing, from short vertical videos to long-form content.
+Prepares post copy in the brand's tone, builds the publishing calendar and publishes to several platforms such as TikTok, Instagram and YouTube. Brand adaptation, account connections and the initial warm-up are handled by IRON VISION. Video branch (coming soon, in development): from a topic to a script, voiceover, edited video and publishing, from short vertical videos to long-form content.
 
-### Try-On (coming soon, in development)
+### Try-On (in development)
 A "try it on" button for boutiques and small e-commerce sites: the customer sees the item on their own photo before buying. The technology worked in the company's own tests; no live deployment on a client's site exists yet. First target: boutiques selling women's clothing.
 
 ## Pages

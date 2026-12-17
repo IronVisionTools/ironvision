@@ -9,11 +9,7 @@ window.SITE_AYAR = {
   /* DÜZENLE: İşletme adı. Sayfa başlıklarında kullanılır. */
   isletmeAdi: 'Atölye Butik',
 
-  /* 03.09.2026 düzeltmesi: sahte telefon/WhatsApp numarası (905000000000) ve
-     .example e-posta alanı KALDIRILDI (denetim bulgusu — sahte iletişim bilgisi
-     yayında duruyordu). Bu demo için gerçek, çalışan tek iletişim kanalı
-     e-postadır. Gerçek bir müşteriye teslimde bu alanlar kendi bilgileriyle
-     değiştirilir; uydurma bir telefon/WhatsApp numarası KOYULMAZ. */
+  /* Çalışan tek iletişim kanalı e-postadır; uydurma telefon/WhatsApp numarası konmaz. */
   eposta: 'founder@ironvisiontools.com',
   adres: 'Serdar-ı Ekrem Sokak No: 14, Galata, Beyoğlu / İstanbul',
   calismaSaati: 'Pazartesi – Cumartesi, 10.00 – 19.00',

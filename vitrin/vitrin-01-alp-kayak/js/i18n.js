@@ -1,6 +1,5 @@
 /* IGLU — i18n dictionary. EN is the source (also lives inline in the DOM so the
-   page is fully readable with JS disabled). TR is the toggle. DE/FR/RU are stubs
-   ready for the language agent (see rapor.md). Keys map to [data-i18n] /
+   page is fully readable with JS disabled). TR is the toggle. DE/FR/RU are stubs. Keys map to [data-i18n] /
    [data-i18n-aria] / [data-i18n-html] attributes. */
 window.KARVEN_I18N = {
   en: {

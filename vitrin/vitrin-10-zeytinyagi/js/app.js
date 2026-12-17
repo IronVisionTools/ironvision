@@ -204,8 +204,8 @@
         return;
       }
       if (status) status.textContent = tr
-        ? "Teşekkürler — talebin alındı (demo). [PLACEHOLDER] ödeme bağlantısıyla dönülecek."
-        : "Thanks — request received (demo). We'll reply with a [PLACEHOLDER] payment link.";
+        ? "Teşekkürler — talebin alındı (demo)."
+        : "Thanks — request received (demo).";
       form.reset();
     });
   }

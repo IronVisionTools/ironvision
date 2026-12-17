@@ -8,5 +8,4 @@
 - **Hanken Grotesk** (`fonts/hankengrotesk-var.woff2`) — SIL Open Font License 1.1
   (Google Fonts). Latin alt kümesi, değişken font.
 - **hero.mp4 / hero-poster.jpg** — VYRON tarafından ffmpeg ile üretilmiş soyut
-  gradyan YER TUTUCU. Gerçek çekim/AI görsel bunların yerine geçecek (bkz. rapor.md
-  Higgsfield istek listesi). Telif yok.
+  gradyan YER TUTUCU. Telif yok.

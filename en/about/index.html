@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>About — IRON VISION tools</title>
 <meta name="description" content="IRON VISION is a software startup based in Türkiye, building AI products for businesses. Our main product is a voice agent that answers the phone and takes the order.">
 <link rel="canonical" href="https://ironvisiontools.com/en/hakkinda.html"/>
@@ -27,26 +29,38 @@
 <link rel="stylesheet" href="/assets/css/cila.css?v=0810p">
 <link rel="stylesheet" href="/assets/css/sis.css?v=0810p">
 <link rel="stylesheet" href="/assets/css/kurucu.css">
+<link rel="stylesheet" href="/assets/css/ust-menu.css">
 </head>
 <body class="font-body-md text-text-primary antialiased relative min-h-screen flex flex-col bg-background">
-<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-border-subtle flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto left-0 right-0">
-<a class="marka" href="/en/" aria-label="IRON VISION tools — home">
-<img alt="IRON VISION — steel eye logo" class="marka-logo" src="/assets/goz-logo.png" width="52" height="52"/>
-<span class="marka-yazi">
-<span class="marka-ad"><span class="iron">IRON</span> <span class="vision">VISION</span></span>
-<span class="marka-tools">tools</span>
-</span>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="/en/index.html#products">Products</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="/en/#tryon">Try-On</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="/en/blog/">Blog</a>
-</div>
-<div class="flex items-center gap-3">
-<a href="/hakkinda.html" aria-label="Türkçe'ye geç" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;display:inline-block">TR</a>
-<a class="inline-flex px-6 py-2 bg-text-primary text-background rounded-full font-label-caps hover:bg-primary-container hover:text-text-primary transition-colors uppercase" href="/en/index.html#contact">Request Demo</a>
-</div>
+<header class="um">
+<div class="um-ic">
+<a class="um-marka" href="/en/" aria-label="IRON VISION tools — home"><img src="/assets/goz-logo-104.webp" width="44" height="44" alt=""><span class="um-yazi"><span class="um-ad">IRON <i>VISION</i></span><span class="um-tools">tools</span></span></a>
+<nav class="um-bag" aria-label="Main menu">
+<a href="/en/#sesli-ajan">Voice Agent</a>
+<a href="/en/#products">Products</a>
+<a href="/en/#nasil">How It Works</a>
+<a href="/en/blog/">Blog</a>
+<a aria-current="page" href="/en/hakkinda.html">About</a>
 </nav>
+<div class="um-sag">
+<a class="um-dil" href="/hakkinda.html" hreflang="tr" lang="tr" aria-label="Türkçeye geç">TR</a>
+<a class="um-demo" href="/en/#contact">Request a Demo</a>
+<button class="um-ac" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="um-panel"><span></span></button>
+</div>
+</div>
+<nav class="um-panel" id="um-panel" aria-label="Mobile menu">
+<a href="/en/#sesli-ajan">Voice Agent</a>
+<a href="/en/#agentos">VyroN Agents OS</a>
+<a href="/en/#sesli-sef">Voice Chief</a>
+<a href="/en/#moymote">MoyMote</a>
+<a href="/en/#sosyal-medya">Social media automation</a>
+<a href="/en/#nasil">How It Works</a>
+<a href="/en/blog/">Blog</a>
+<a aria-current="page" href="/en/hakkinda.html">About</a>
+<a href="/hakkinda.html" hreflang="tr" lang="tr">Türkçe</a>
+<a class="um-demo" href="/en/#contact">Request a Demo</a>
+</nav>
+</header>
 
 <header class="hero" style="padding-bottom:40px">
 <div class="wrap hero-in">
@@ -79,7 +93,7 @@
 <li><strong>Sesli Şef (Voice Chief):</strong> Lets you work with your AI agents by speaking to them in Turkish. You say it, the agent does the work and tells you the result out loud.</li>
 <li><strong>MoyMote:</strong> Adjusts your external monitor's brightness and blue light from your phone. <a href="https://apps.microsoft.com/detail/9NPN2SHVSSX3?cid=ironvisiontools" rel="noopener">Microsoft Store</a> · <a href="https://moymote.com/">moymote.com</a></li>
 <li><strong>Social media automation:</strong> Turns a topic into a script, voiceover and video, then publishes it on schedule.</li>
-<li><strong>Try-On (coming soon):</strong> A “try it on” button for boutiques and online stores.</li>
+<li><strong>Try-On (in development):</strong> A “try it on” button for boutiques and online stores.</li>
 </ul>
 
 <h2>How we work</h2>
@@ -123,4 +137,5 @@
 </div>
 </footer>
 <script src="/assets/js/uzay-arka.js?v=0810"></script>
+<script src="/assets/js/ust-menu.js" defer></script>
 </body></html>

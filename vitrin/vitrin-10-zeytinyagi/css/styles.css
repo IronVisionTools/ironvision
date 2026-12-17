@@ -132,8 +132,6 @@ p:last-child{margin-bottom:0}
 .sig__actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
 .proof{display:flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-size:.9rem;color:var(--bark)}
 .proof .stars{color:var(--terra);letter-spacing:.1em;font-size:1.05rem}
-.tag-ph{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bark);
-  border:1px dashed var(--line);border-radius:6px;padding:.1rem .4rem}
 
 /* signature stage (SVG scene) */
 .sig__stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}

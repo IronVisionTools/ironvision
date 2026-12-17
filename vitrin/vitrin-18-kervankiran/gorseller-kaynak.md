@@ -20,20 +20,13 @@ TOPLAM: 384.6 KB
 - `bozkir-gunduz.webp` — "Gündüz açık mavi gökyüzü altında uçsuz bucaksız kurak bozkır düzlüğü"
 - `yildiz-izi.webp` — "Karanlık ufuk çizgisi üzerinde uzun pozlamayla çekilmiş dairesel yıldız izleri"
 
-## 03.09 EKLEME — Kervan kartı
-Sebep: kartta "taş yapı" anlatılıyordu ama fotoğrafta yapı yoktu (boş bozkır);
-alt metni de var olmayan taş yapılardan söz ediyordu. Şef denetiminde yakalandı.
+## Kervan kartı
 - `tas-yapi.webp` · Pexels #11022607 · https://www.pexels.com/photo/11022607/ ·
   fotoğrafçı: Mathias Reding · 880×587 (dikey orijinal 3:2'ye kırpıldı) · 33,0 KB ·
   Pexels License (https://www.pexels.com/license/)
-- `bozkir-gunduz.webp` artık sayfada KULLANILMIYOR (silinmedi, depoda duruyor).
+- `bozkir-gunduz.webp` sayfada kullanılmıyor.
 
-## 03.09 EKLEME — GÖSTERİ TURU: hero videosu + yeni poster
-Sebep: Demir 02:48 sesli emri — hero fotoğrafı düşük kaliteli duruyordu, sayfada
-"gerçek hareket" yoktu. `hero-samanyolu.webp`/`hero-mobil.webp` SİLİNMEDİ, depoda
-duruyor (tek kopya kuralı + "eskiyi silme" talimatı); sayfa artık `-v2` uzantılı
-yeni dosyaları kullanıyor.
-
+## Açılış videosu ve posteri
 - **`video/hero-gece.webm`** · Pexels Video #32063954 "Stunning Timelapse of
   Milky Way Over Hills" · https://www.pexels.com/video/stunning-timelapse-of-milky-way-over-hills-32063954/
   · videografı: emreayata (https://www.pexels.com/@emreayata/) · orijinal
@@ -47,10 +40,6 @@ yeni dosyaları kullanıyor.
 - **`hero-mobil-v2.webp`** — aynı karenin Samanyolu'na odaklı dikey kırpımı
   (2560×1440'tan 1050×1440 kırpılıp 800px genişliğe küçültüldü), webp q60,
   **43,9 KB**.
-  Eski posterlerden (141,7 KB + 51,1 KB = 192,8 KB) daha küçük VE daha temiz —
-  eski dosyalardaki bloklanma, kaynağın kendisinin daha gürültülü/yüksek ISO
-  olmasından kaynaklanıyordu; yeni kaynak görüntü daha temiz, aynı q'da daha az
-  veri istiyor (genişlik düşürüldü, kalite q≥40 tutuldu — reçete gereği).
 - Video davranışı: `prefers-reduced-motion:reduce`, ekran ≤640px ya da
   `navigator.connection.saveData` açıksa `<video>`'ya hiç `<source>` eklenmiyor,
   sıfır istek gidiyor, poster tek başına kalıyor (bkz. `js/site.js` `heroVideo()`).

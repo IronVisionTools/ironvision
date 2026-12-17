@@ -8,31 +8,30 @@ body{background:transparent!important}
 .hero-galaksi,.hero-sahne.hazir .hero-galaksi{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
 .hero::before,.hero::after{display:none}
 /* duz renk bloklari gider: bolumler seffaf, renk sis/nebula olarak hissedilir */
-.yakinda,.hakkinda,#contact,footer,#isler,#nasil,#urunler{background:transparent!important}
+.hakkinda,#contact,footer,#isler,#nasil,#urunler{background:transparent!important}
 .serit{border-top-color:rgba(120,160,255,.08)}
-#urunler,.yakinda,#isler,#nasil,.hakkinda,#contact,footer{position:relative;isolation:auto}
-#urunler::before,.yakinda::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before,
-#urunler::after,.yakinda::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{
+#urunler,#isler,#nasil,.hakkinda,#contact,footer{position:relative;isolation:auto}
+#urunler::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before,
+#urunler::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{
  content:"";position:absolute;inset:-20% -12%;width:auto;height:auto;border-radius:0;right:auto;left:auto;top:auto;bottom:auto;z-index:-1;pointer-events:none;
  -webkit-mask-image:var(--duman);mask-image:var(--duman);-webkit-mask-size:820px 820px;mask-size:820px 820px;will-change:transform}
-#urunler::before,.yakinda::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before{
+#urunler::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before{
  inset:-20% -12%;background:
  radial-gradient(38% 52% at 18% 38%,rgba(var(--n1),.40),transparent 72%),
  radial-gradient(34% 46% at 82% 64%,rgba(var(--n2),.32),transparent 72%);
  animation:duman-a 70s ease-in-out infinite alternate}
-#urunler::after,.yakinda::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{
+#urunler::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{
  background:radial-gradient(30% 40% at 58% 18%,rgba(var(--n3),.30),transparent 72%),radial-gradient(26% 36% at 36% 82%,rgba(var(--n1),.2),transparent 72%);
  -webkit-mask-position:310px 190px;mask-position:310px 190px;animation:duman-b 95s ease-in-out infinite alternate}
 @keyframes duman-a{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.08)}}
 @keyframes duman-b{from{transform:translate3d(3%,2%,0) scale(1.06)}to{transform:translate3d(-4%,-2%,0) scale(1)}}
 #urunler{--n1:10,83,211;--n2:2,150,199;--n3:40,70,190}
-.yakinda{--n1:16,150,140;--n2:10,83,211;--n3:90,130,210}
 #isler{--n1:30,64,200;--n2:70,120,215;--n3:10,147,253}
 #nasil{--n1:0,140,172;--n2:24,64,176;--n3:60,110,200}
 .hakkinda{--n1:84,104,176;--n2:10,83,211;--n3:30,120,190}
 #contact{--n1:10,83,211;--n2:2,150,199;--n3:50,80,190}
 footer{--n1:20,60,150;--n2:10,83,211;--n3:40,100,170}
-@media (prefers-reduced-motion:reduce){#urunler::before,.yakinda::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before,#urunler::after,.yakinda::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#urunler::before,#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before,#urunler::after,#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{animation:none}}
 /* metal IRON: fircalanmis celik (ince yatay tel + gezen isik yansimasi), VISION mavisi aynen */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
 .marka-ad .iron{background-image:linear-gradient(104deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,rgba(0,0,0,.20) 1px,rgba(0,0,0,.20) 2px),linear-gradient(180deg,#E4E6EA 0%,#A9ADB6 38%,#6E747F 62%,#B9BDC6 100%);
@@ -68,14 +67,13 @@ article.serit.ters{--n1:40,70,200;--n2:10,147,253}
 /* ====== CILA 2 (07.10.2026) — parametreler :root'ta; eski (cila 1) degerler yorumda ====== */
 :root{--sis-a1:.5;--sis-a2:.38;--sis-a3:.3; /* [cila3 mad.4] cila2: .38/.28/.22 */ --sis-mask:700px;--sis-hiz:80s;--rz:120,170,255;--toz-nokta:5px;--toz-saydamlik:.55}
 /* [mad.8] Vyron bolumundeki sis dili tum bolumlere: ayni maske boyutu, ayni hareket, ayni radial yapi (cila1: bolum basina .40/.32, 820px, 70/95s) */
-#isler::before,#nasil::before,.hakkinda::before,#contact::before,.yakinda::before,footer::before{
+#isler::before,#nasil::before,.hakkinda::before,#contact::before,footer::before{
  background:radial-gradient(42% 56% at 24% 46%,rgba(var(--n1),var(--sis-a1)),transparent 72%),radial-gradient(34% 46% at 80% 58%,rgba(var(--n2),var(--sis-a2)),transparent 72%);
  -webkit-mask-size:var(--sis-mask) var(--sis-mask);mask-size:var(--sis-mask) var(--sis-mask);animation:duman-a var(--sis-hiz) ease-in-out infinite alternate}
-#isler::after,#nasil::after,.hakkinda::after,#contact::after,.yakinda::after,footer::after{
+#isler::after,#nasil::after,.hakkinda::after,#contact::after,footer::after{
  background:radial-gradient(30% 40% at 60% 20%,rgba(var(--n2),var(--sis-a3)),transparent 72%);
  -webkit-mask-size:var(--sis-mask) var(--sis-mask);mask-size:var(--sis-mask) var(--sis-mask);animation:duman-b 110s ease-in-out infinite alternate}
 /* [mad.8] pembe bolum (Yakinda): duz pembe degil, ayni sis hareketiyle pembemsi bulut (cila1: turkuaz 16,150,140) */
-.yakinda{--n1:214,96,140;--n2:150,70,176;--n3:240,150,185;--sis-a1:.42;--sis-a2:.3}
 /* [mad.6] rozet/kutular: noktali + seffaf, dagilacakmis gibi ama sekli korunur; mavi (varsayilan), gumus-celik (Sesli Sef, kahve yerine), pembe (Yakinda), yesil (WhatsApp). Ton: --rz */
 .rozet,.hero-serit b{background:transparent!important;border:1.5px dotted rgba(var(--rz),.62)!important;position:relative;box-shadow:0 0 18px rgba(var(--rz),.10),inset 0 0 14px rgba(var(--rz),.06)}
 .rozet{color:rgb(var(--rz))}
@@ -106,7 +104,6 @@ article.serit.gorsel-genis{--rz:110,222,170}
 /* [mad.5] mobil: goz basligin USTUNDE (hero ust bosluk acilir), yazi ile cakismaz (cila2: gozbasligin arkasinda) */
 @media (max-width:767px){.hero{padding-top:calc(150px + var(--mob-goz-ust))}}
 /* [mad.4] pembe sis (Yakinda): Vyron yesilindeki yogunluga cekildi (cila2: --n1 214,96,140 / a1 .42 / a2 .3) */
-.yakinda{--n1:236,108,164;--n2:176,84,206;--n3:250,170,200;--sis-a1:.66;--sis-a2:.5;--sis-a3:.4}
 /* [mad.7 kusur 1] hero seridi Microsoft Store cipi: nokta ile yazi ayri satira dusuyordu (a{display:block}) -> tek satir, ortali */
 .hero-serit b:has(a){display:inline-flex;align-items:center}
 .hero-serit b:has(a)::before{flex:none}
@@ -122,7 +119,7 @@ article.serit.gorsel-genis{--rz:110,222,170}
 /* ====== [cila4 08.10] duzen/cila turu — eski degerler yorumda ====== */
 /* [cila4 mad.1] YATAY TASMA SIFIR: tasan dekor (sis katmanlari inset -14%, nebula, mm sahnesi) kendi kapsayicisinda x ekseninde kirpilir.
    overflow-x:clip scroll kapsayici YARATMAZ (sticky bozulmaz), y ekseni gorunur kalir (sis dikeyde tasabilir). Eski: kirpma yok, body overflow-x:hidden yalniz gorunumu kesiyordu. */
-#urunler,#urunler article.serit,.yakinda,#isler,#nasil,.hakkinda,#contact,footer,[data-sis],.hero{overflow-x:clip}
+#urunler,#urunler article.serit,#isler,#nasil,.hakkinda,#contact,footer,[data-sis],.hero{overflow-x:clip}
 .hero-sahne{overflow:hidden}
 /* (mm-stage'e clip konmadi: masaustunde telefon gövdesi sahne disina tasar; tasma .serit overflow-x:clip ile kesiliyor) */
 @media (max-width:640px){
@@ -166,13 +163,6 @@ article.serit.gorsel-genis{--rz:110,222,170}
  .hero-golge{background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,.45) 55%,rgba(10,10,11,.2) 100%)}
 }
 
-/* [cila4 kusur 1] hakkinda/blog ust cubuk telefonda: "IRON VISION" yazisi EN dugmesine biniyor, "DEMO ISTE" iki satira kiriliyordu (nav yuksekligi 80px).
-   Eski: tailwind px-6 py-2 (24px yan bosluk), nav px-gutter. Ana sayfada bu dugme md alti gizli oldugundan etkilenmez. */
-@media (max-width:767px){
- nav.fixed{padding-left:16px;padding-right:16px;gap:8px}
- nav.fixed a.inline-flex{padding:8px 13px;font-size:11px;line-height:1.2;white-space:nowrap}
- nav.fixed .flex.items-center.gap-3{gap:8px}
-}
 /* [cila4 kusur 2] ic sayfa baslik bandi (sahnesiz .hero): cila3 mobil kurali (150px + 165px goz payi) goz olmayan sayfada ~315px bos bant birakiyordu. Eski: .hero{padding-top:calc(150px + var(--mob-goz-ust))} */
 @media (max-width:767px){.hero:not(:has(.hero-sahne)){padding-top:124px}}
 /* [cila4 kusur 3] hakkinda sag kutucuk sutunu: uzun metin sutunuyla yan yana kaydirirken sabit kalir (eski: ilk ekrandan sonra sag yarim bos). Yalniz >=900px */

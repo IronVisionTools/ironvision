@@ -20,23 +20,10 @@ body{overflow-x:hidden}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- üst çubuk ---------- */
-.nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
-  border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--txt)}
-.nav-toggle span{display:block;width:18px;height:2px;background:currentColor;position:relative}
-.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor}
-.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
-.nav-mobil{display:none;position:fixed;inset:64px 0 auto 0;z-index:49;background:rgba(10,10,11,.97);
-  border-bottom:1px solid var(--line);padding:8px var(--gut) 20px}
-.nav-mobil.acik{display:block}
-.nav-mobil a{display:block;padding:14px 4px;font-family:'Space Grotesk',Arial,sans-serif;font-size:13px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line)}
-.nav-mobil a:last-child{border-bottom:0}
-@media (min-width:768px){.nav-toggle{display:none}.nav-mobil{display:none !important}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:150px 0 84px;overflow:hidden}
-/* 04.09: ayni mavi parlama alt bolumlere de tasindi (sesli emri) — kural
+/* 04.09: ayni mavi parlama alt bolumlere de tasindi — kural
    KOPYALANMADI, secici listesi genisletildi. .hakkinda/#contact/footer icin
    position+overflow asagida tek satirda verildi. */
 .hero::before,.hakkinda::before,#contact::before,footer::before{content:"";position:absolute;width:900px;height:900px;right:-280px;top:-360px;border-radius:50%;
@@ -121,9 +108,13 @@ body{overflow-x:hidden}
 .sema svg{width:100%;height:auto;display:block}
 @media (max-width:760px){.sema{overflow-x:auto}.sema svg{min-width:720px}}
 
-/* ---------- yakında / try-on ---------- */
-.yakinda{position:relative;padding:92px 0;border-top:1px solid var(--line);
-  background:linear-gradient(135deg,rgba(122,32,72,.34) 0%,rgba(198,107,126,.18) 46%,rgba(10,10,11,0) 78%)}
+/* ---------- try-on: ürünlerin en altında küçük kart ---------- */
+.tryon-kart{display:flex;gap:18px;align-items:flex-start;max-width:720px;margin:0 auto 72px;padding:22px 24px;
+  border:1px dashed rgba(255,255,255,.22);border-radius:16px;background:rgba(20,20,22,.72)}
+.tryon-kart img{border-radius:12px;flex:none}
+.tryon-kart h3{margin:10px 0 6px;font-size:20px;line-height:1.25}
+.tryon-kart p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--dim)}
+.tryon-kart div a{display:inline-flex;align-items:center;min-height:44px;color:#8fb4ff;font-size:15px}
 
 /* ---------- yaptığımız işler ---------- */
 .is-izgara{display:grid;grid-template-columns:1fr;gap:18px}
@@ -204,7 +195,7 @@ body.hareketli .gir{opacity:0;transform:translateY(28px)}
 .sema-genis .sema{padding:26px 22px}
 .sema-alt{font-family:'Space Grotesk',Arial,sans-serif;font-size:13.5px;color:var(--dim2);margin:14px 0 0}
 
-/* ================= 03.09 duzeltmeleri (sesli emri) ================= */
+/* ================= 03.09 duzeltmeleri ================= */
 
 /* ---------- marka (ust cubuk + footer) ----------
    Logo 32 -> 52px (1.63x), marka yazisi 18 -> 25px (1.39x).
@@ -242,10 +233,7 @@ body.hareketli .gir{opacity:0;transform:translateY(28px)}
   .marka-ad{font-size:17.5px}
   .marka-tools{font-size:9.5px;letter-spacing:.2em}
 }
-/* logo buyudu -> ust cubuk yukseldi; capa ve mobil menu ofseti guncellendi */
 html{scroll-padding-top:104px}
-.nav-mobil{inset:86px 0 auto 0}
-@media (max-width:767px){.nav-mobil{inset:74px 0 auto 0}}
 footer .marka-ad{font-size:22px}
 footer .marka-tools{font-size:11px}
 
@@ -296,8 +284,7 @@ footer .marka-tools{font-size:11px}
 img.buyu{cursor:zoom-in}
 img.buyu:focus-visible{outline:2px solid var(--acc-yazi);outline-offset:3px}
 
-/* ================= 04.09 urun bolumu renkleri (sesli emri, ekran goruntusuyle A/B
-   karsilastirildi, VARYANT A secildi) ================= */
+/* ================= 04.09 urun bolumu renkleri ================= */
 
 /* ---------- 1) WhatsApp Randevu Botu — WhatsApp koyu yesili ---------- */
 #urunler article.serit.gorsel-genis{
@@ -419,10 +406,6 @@ img.buyu:focus-visible{outline:2px solid var(--acc-yazi);outline-offset:3px}
 .hero-not{color:#b4bac5}
 .hero-serit b{color:#c3c8d2;background:rgba(10,10,11,.6)}
 .hero-serit b:has(a){border-color:rgba(70,120,230,.6)}
-/* nav: panel 1200px, canvas sinirinin gorunmemesi icin arka plan tam genislik */
-nav.fixed{background:transparent !important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
-nav.fixed::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;
-  background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.18)}
 @media (max-width:767px){
   .hero-sahne.hazir .hero-galaksi{opacity:.4}
 }

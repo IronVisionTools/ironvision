@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html class="dark" lang="tr"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Küçük İşletme İçin Web Sitesi Neden Hâlâ Zor, Biz Nasıl Çözüyoruz? — IRON VISION tools</title>
 <meta name="description" content="Otel, tur şirketi veya dükkânınız için web sitesi açmak karmaşık olmak zorunda değil. IRON VISION Site Üretim Hattı ile hızlı ve sorunsuz çözümler.">
 <link rel="canonical" href="https://ironvisiontools.com/blog/kucuk-isletme-web-sitesi-cozumu.html"/>
@@ -19,24 +21,38 @@
 <link rel="apple-touch-icon" href="../assets/goz-logo.png">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/yenileme.css">
+<link rel="stylesheet" href="/assets/css/ust-menu.css">
 </head>
 <body class="font-body-md text-text-primary antialiased relative min-h-screen flex flex-col bg-background">
-<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-border-subtle flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto left-0 right-0">
-<a class="marka" href="/" aria-label="IRON VISION tools — ana sayfa">
-<img alt="IRON VISION — çelik göz logosu" class="marka-logo" src="../assets/goz-logo.png" width="52" height="52"/>
-<span class="marka-yazi">
-<span class="marka-ad"><span class="iron">IRON</span> <span class="vision">VISION</span></span>
-<span class="marka-tools">tools</span>
-</span>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="../index.html#urunler">Ürünler</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="/#tryon">Try-On</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="index.html">Blog</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="../hakkinda.html">Hakkında</a>
-</div>
-<a class="inline-flex px-6 py-2 bg-text-primary text-background rounded-full font-label-caps hover:bg-primary-container hover:text-text-primary transition-colors uppercase" href="../index.html#contact">Demo İste</a>
+<header class="um">
+<div class="um-ic">
+<a class="um-marka" href="/" aria-label="IRON VISION tools — ana sayfa"><img src="/assets/goz-logo-104.webp" width="44" height="44" alt=""><span class="um-yazi"><span class="um-ad">IRON <i>VISION</i></span><span class="um-tools">tools</span></span></a>
+<nav class="um-bag" aria-label="Ana menü">
+<a href="/#sesli-ajan">Sesli Ajan</a>
+<a href="/#urunler">Ürünler</a>
+<a href="/#nasil">Nasıl çalışır</a>
+<a aria-current="page" href="/blog/index.html">Blog</a>
+<a href="/hakkinda.html">Hakkında</a>
 </nav>
+<div class="um-sag">
+<a class="um-dil" href="/en/blog/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+<a class="um-demo" href="/#contact">Demo İste</a>
+<button class="um-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="um-panel"><span></span></button>
+</div>
+</div>
+<nav class="um-panel" id="um-panel" aria-label="Telefon menüsü">
+<a href="/#sesli-ajan">Sesli Ajan</a>
+<a href="/#agentos">VyroN Agents OS</a>
+<a href="/#sesli-sef">Sesli Şef</a>
+<a href="/#moymote">MoyMote</a>
+<a href="/#sosyal-medya">Sosyal medya otomasyonu</a>
+<a href="/#nasil">Nasıl çalışır</a>
+<a aria-current="page" href="/blog/index.html">Blog</a>
+<a href="/hakkinda.html">Hakkında</a>
+<a href="/en/blog/" hreflang="en" lang="en">English</a>
+<a class="um-demo" href="/#contact">Demo İste</a>
+</nav>
+</header>
 
 <header class="hero" style="padding-bottom:40px">
 <div class="wrap hero-in">
@@ -95,4 +111,5 @@
 </div>
 </div>
 </footer>
+<script src="/assets/js/ust-menu.js" defer></script>
 </body></html>

@@ -20,7 +20,7 @@
   $$('[data-i18n-aria]').forEach(function (el) { TR['aria:' + el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
   var TITLE = { tr: 'IRON VISION tools — Gözlemevi', en: 'IRON VISION tools — Observatory' };
   var DESC = { tr: $('meta[name=description]').content,
-    en: 'AI agents, voice control and automation: VyroN Agents OS, Voice Chief, MoyMote, social media automation.' };
+    en: 'A voice agent that answers your phone and takes the order, plus VyroN Agents OS, Voice Chief, MoyMote and social media automation.' };
 
   function setLang(l) {
     lang = l;
@@ -66,8 +66,8 @@
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
   }
   function updSndLabel() {
-    var t = $('#snd-t'); if (!t) return;
-    t.textContent = (EN['snd.' + (sndOn ? 'on' : 'off')] && lang === 'en') ? EN['snd.' + (sndOn ? 'on' : 'off')] : (sndOn ? 'SES AÇIK' : 'SES KAPALI');
+    var t = (EN['snd.' + (sndOn ? 'on' : 'off')] && lang === 'en') ? EN['snd.' + (sndOn ? 'on' : 'off')] : (sndOn ? 'SES AÇIK' : 'SES KAPALI');
+    $$('[data-snd-t]').forEach(function (el) { el.textContent = t; });
   }
   $('#snd').addEventListener('click', function () {
     if (!sndOn) { if (!ensureAC()) return; sndOn = true; blip(220, .5, 'sine', .05, 880); blip(880, .25, 'triangle', .03, 1320); }
@@ -145,8 +145,8 @@
   }
   track.addEventListener('scroll', stripUpdate, { passive: true });
   pin.addEventListener('scroll', function () { pin.scrollLeft = 0; });
-  function goCard(i) {
-    var beh = RM ? 'auto' : 'smooth';
+  function goCard(i, hemen) {
+    var beh = RM || hemen ? 'auto' : 'smooth';
     if (native) {
       strip.scrollIntoView({ behavior: beh, block: 'start' });
       track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft - 16, behavior: beh });
@@ -429,7 +429,12 @@
     sizeSig(); sizeWave(); layout();
     if (RM) { sigStart = 0; drawSig(0); drawWave(0, true); }
     win.addEventListener('resize', function () { sizeSig(); sizeWave(); layout(); resizeGL(); if (RM) { drawSig(0); drawWave(0, true); } });
-    win.addEventListener('load', layout);
+    win.addEventListener('load', function () {
+      layout();
+      /* adresle gelen #urun: kartlar yatay şeritte, konumu şerit hesabından bulunur */
+      var h = location.hash.length > 1 && doc.getElementById(location.hash.slice(1)); if (!h) return;
+      if (cards.indexOf(h) >= 0) goCard(cards.indexOf(h), true); else h.scrollIntoView();
+    });
     drawWave(0, true);
     $('#lang').addEventListener('click', function () { setLang(lang === 'tr' ? 'en' : 'tr'); blip(660, .08, 'triangle', .04, 990); layout(); });
 

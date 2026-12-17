@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html class="dark" lang="tr"><head>
 <meta charset="utf-8"/>
-<script>try{var v=localStorage.getItem('ivt-gorunum');if((v==='yorunge'||v==='derin-uzay')&&!location.hash)location.replace('/gorunum/'+v+'/')}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>try{var v=localStorage.getItem('ivt-gorunum-secim');if((v==='yorunge'||v==='derin-uzay')&&!location.hash)location.replace('/gorunum/'+v+'/')}catch(e){}</script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>IRON VISION tools — Yapay zekâ ajanlarıyla yazılım ve dijital araçlar</title>
-<meta name="description" content="Yapay zekâ ajanları, sesle yönetim ve otomasyon: VyroN Agents OS, Sesli Şef, MoyMote ve sosyal medya otomasyonu. Türkiye merkezli IRON VISION, araçları işinize kurar ve çalışır hâlde teslim eder; demo isteyin, kendi işinizde deneyin.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Telefonunuzu açan sesli ajan ve yapay zekâ araçları — IRON VISION tools</title>
+<meta name="description" content="Sesli ajan işletmenizin telefonunu açar, soruları cevaplar, siparişi alır ve ödeme bağlantısını yollar. Yanında VyroN Agents OS, Sesli Şef, MoyMote ve sosyal medya otomasyonu. Kurulumu biz yaparız.">
 <link rel="canonical" href="https://ironvisiontools.com/"/>
 <link rel="alternate" hreflang="tr" href="https://ironvisiontools.com/"/>
 <link rel="alternate" hreflang="en" href="https://ironvisiontools.com/en/"/>
 <link rel="alternate" hreflang="x-default" href="https://ironvisiontools.com/en/"/>
 <meta property="og:site_name" content="IRON VISION">
-<meta property="og:title" content="IRON VISION tools — Yapay zekâ ajanlarıyla yazılım ve dijital araçlar">
-<meta property="og:description" content="Ajanlar, sesli yönetim ve otomasyon: VyroN Agents OS, Sesli Şef, MoyMote, sosyal medya otomasyonu. Kurulu ve çalışır hâlde teslim; demo isteyin, kendi işinizde deneyin.">
+<meta property="og:title" content="Telefonunuzu açan sesli ajan ve yapay zekâ araçları — IRON VISION tools">
+<meta property="og:description" content="Telefon çalar, ajan açar: soruyu cevaplar, siparişi alır, ödeme bağlantısını yollar. Kurulumun tamamını biz yaparız; demo isteyin, arayıp deneyin.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ironvisiontools.com/">
 <meta property="og:image" content="https://ironvisiontools.com/assets/img/og-uzay.jpg">
@@ -19,8 +21,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IRON VISION tools — Yapay zekâ ajanlarıyla yazılım ve dijital araçlar">
-<meta name="twitter:description" content="Ajanlar, sesli yönetim ve otomasyon: işinize yerleşen yapay zekâ, kurulu ve çalışır hâlde.">
+<meta name="twitter:title" content="Telefonunuzu açan sesli ajan ve yapay zekâ araçları — IRON VISION tools">
+<meta name="twitter:description" content="Telefon çalar, ajan açar: soruyu cevaplar, siparişi alır, ödeme bağlantısını yollar. Kurulumun tamamını biz yaparız; demo isteyin, arayıp deneyin.">
 <meta name="twitter:image" content="https://ironvisiontools.com/assets/img/og-uzay.jpg">
 <link rel="icon" type="image/png" href="assets/goz-logo.png">
 <link rel="apple-touch-icon" href="assets/goz-logo.png">
@@ -38,6 +40,7 @@
 <link rel="stylesheet" href="assets/css/sis.css?v=0810p">
 <link rel="stylesheet" href="assets/css/sesli-ajan.css">
 <link rel="stylesheet" href="assets/css/kurucu.css">
+<link rel="stylesheet" href="/assets/css/ust-menu.css">
 <script id="baslik-onizleme">(function(){var d=document.documentElement,o=["michroma","syncopate","exo2"],f=new URLSearchParams(location.search).get("font");d.setAttribute("data-baslik",o.indexOf(f)>-1?f:"michroma")})()</script>
 <script type="application/ld+json">
 {
@@ -51,7 +54,9 @@
       "logo": "https://ironvisiontools.com/assets/goz-logo.png",
       "description": "Türkiye merkezli, işletmeler için çalışan yapay zekâ araçları geliştiren ekip.",
       "foundingDate": "2026-04",
-      "founder": {"@type": "Person", "name": "Erdemir İğiz", "jobTitle": "Kurucu", "email": "founder@ironvisiontools.com"},
+      "founder": {
+        "@id": "https://ironvisiontools.com/#kurucu"
+      },
       "email": "founder@ironvisiontools.com",
       "address": {
         "@type": "PostalAddress",
@@ -60,7 +65,20 @@
       "sameAs": [
         "https://github.com/IronVisionTools",
         "https://moymote.com/"
-      ]
+      ],
+      "alternateName": "IronVision Tools"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ironvisiontools.com/#kurucu",
+      "name": "Erdemir İğiz",
+      "jobTitle": "Kurucu",
+      "image": "https://ironvisiontools.com/assets/kurucu.jpg",
+      "url": "https://ironvisiontools.com/hakkinda.html",
+      "email": "founder@ironvisiontools.com",
+      "worksFor": {
+        "@id": "https://ironvisiontools.com/#org"
+      }
     },
     {
       "@type": "WebSite",
@@ -79,7 +97,7 @@
       "@type": "WebPage",
       "@id": "https://ironvisiontools.com/#page",
       "url": "https://ironvisiontools.com/",
-      "name": "IRON VISION tools — Yapay zekâ ajanlarıyla yazılım ve dijital araçlar",
+      "name": "Telefonunuzu açan sesli ajan ve yapay zekâ araçları — IRON VISION tools",
       "inLanguage": "tr",
       "isPartOf": {
         "@id": "https://ironvisiontools.com/#site"
@@ -87,43 +105,56 @@
       "about": {
         "@id": "https://ironvisiontools.com/#org"
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ironvisiontools.com/#sesli-ajan",
+      "name": "Sesli Ajan",
+      "serviceType": "Telefon için yapay zekâ sesli ajanı kurulumu",
+      "description": "İşletmenin telefonunu açan sesli ajan: ürün, hizmet ve çalışma saati sorularını cevaplar, siparişi alıp mağazada oluşturur, ödeme bağlantısını gönderir, gerektiğinde aramayı ekibe aktarır. Sipariş üzerine, müşterinin kendi hesaplarında kurulur.",
+      "url": "https://ironvisiontools.com/#sesli-ajan",
+      "provider": {
+        "@id": "https://ironvisiontools.com/#org"
+      }
     }
   ]
 }
-  </script>
+</script>
 <meta name="msvalidate.01" content="BE7C92FE7B5D92239C8A190565056906"/>
 </head>
 <body class="font-body-md text-text-primary antialiased relative min-h-screen flex flex-col bg-background">
 
 <!-- ÜST ÇUBUK -->
-<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-border-subtle flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto left-0 right-0">
-<a class="marka" href="/">
-<img alt="" class="marka-logo" src="assets/goz-logo-104.webp" width="52" height="52"/>
-<span class="marka-yazi">
-<span class="marka-ad"><span class="iron">IRON</span> <span class="vision">VISION</span></span>
-<span class="marka-tools">tools</span>
-</span>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#urunler">Ürünler</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#tryon">Try-On</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="blog/index.html">Blog</a>
-<a class="font-label-caps text-label-caps text-text-muted hover:text-text-primary transition-colors uppercase" href="#hakkinda">Hakkında</a>
-</div>
-<div class="flex items-center gap-3">
-<a href="/en/" aria-label="Switch to English" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;display:inline-block">EN</a>
-<a class="hidden md:inline-flex px-6 py-2 bg-text-primary text-background rounded-full font-label-caps hover:bg-primary-container hover:text-text-primary transition-colors uppercase" href="#contact">Demo İste</a>
-<button class="nav-toggle" type="button" id="nav-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-mobil"><span></span></button>
-</div>
-</nav>
-<div class="nav-mobil" id="nav-mobil">
+<header class="um">
+<div class="um-ic">
+<a class="um-marka" href="/" aria-label="IRON VISION tools — ana sayfa"><img src="/assets/goz-logo-104.webp" width="44" height="44" alt=""><span class="um-yazi"><span class="um-ad">IRON <i>VISION</i></span><span class="um-tools">tools</span></span></a>
+<nav class="um-bag" aria-label="Ana menü">
+<a href="#sesli-ajan">Sesli Ajan</a>
 <a href="#urunler">Ürünler</a>
-<a href="#tryon">Try-On</a>
-<a href="blog/index.html">Blog</a>
-<a href="#hakkinda">Hakkında</a>
-<a href="#contact">Demo İste</a>
-<a href="/en/">English</a>
+<a href="#nasil">Nasıl çalışır</a>
+<a href="/blog/index.html">Blog</a>
+<a href="/hakkinda.html">Hakkında</a>
+</nav>
+<div class="um-sag">
+<a class="um-dil" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+<a class="um-demo" href="#contact">Demo İste</a>
+<button class="um-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="um-panel"><span></span></button>
 </div>
+</div>
+<nav class="um-panel" id="um-panel" aria-label="Telefon menüsü">
+<a href="#sesli-ajan">Sesli Ajan</a>
+<a href="#agentos">VyroN Agents OS</a>
+<a href="#sesli-sef">Sesli Şef</a>
+<a href="#moymote">MoyMote</a>
+<a href="#sosyal-medya">Sosyal medya otomasyonu</a>
+<a href="#nasil">Nasıl çalışır</a>
+<a href="/blog/index.html">Blog</a>
+<a href="/hakkinda.html">Hakkında</a>
+<a href="/en/" hreflang="en" lang="en">English</a>
+<div data-gorunum-yeri></div>
+<a class="um-demo" href="#contact">Demo İste</a>
+</nav>
+</header>
 
 <!-- HERO -->
 <header class="hero">
@@ -138,7 +169,7 @@
 </div>
 <p class="hero-not gir">Türkiye merkezli · Nisan 2026'dan beri · kurulumu biz yaparız</p>
 <div class="hero-serit gir">
-<b><a href="#sesli-ajan">Sesli Ajan</a></b><b><a href="#agentos">VyroN Agents OS</a></b><b><a href="#sesli-sef">Sesli Şef</a></b><b><a href="#moymote">MoyMote</a></b><b><a href="#sosyal-medya">Sosyal medya otomasyonu</a></b><b><a href="#tryon">Try-On</a></b>
+<b><a href="#sesli-ajan">Sesli Ajan</a></b><b><a href="#agentos">VyroN Agents OS</a></b><b><a href="#sesli-sef">Sesli Şef</a></b><b><a href="#moymote">MoyMote</a></b><b><a href="#sosyal-medya">Sosyal medya otomasyonu</a></b>
 </div>
 </div>
 </header>
@@ -256,7 +287,7 @@
 <div class="kurulum-slot" data-video="agentos"></div>
 <a class="btn btn-1" href="https://demo.ironvisiontools.com/" target="_blank" rel="noopener">Canlı demoyu dene</a>
 <p style="font-size:.85em;opacity:.75;margin:8px 0 16px">Misafir girişiyle açılır, kurulum gerekmez</p>
-<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS%20tan%C4%B1t%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi">Tanıtım görüşmesi</a>
+<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS">Yazılı anlatım isteyin</a>
 </div>
 </div>
 <div class="wrap sema-genis">
@@ -358,6 +389,7 @@
 <div class="alt-dal" id="video-otomasyonu">
 <span class="alt-dal-etiket">Alt dal</span>
 <h4>Video otomasyonu</h4>
+<span class="rozet bekleme"><span class="nokta"></span>Yakında · geliştirme aşamasında</span>
 <p>Aynı akışın video kolu: sadece bir konu verirsiniz; araç o konudan senaryo yazar, seslendirme yapar, videoyu kurgular ve paylaşım metniyle birlikte yayına alır. Kısa dikey videolardan 40 dakikalık uzun içeriklere kadar üretim yapar.</p>
 <div class="gorsel-kutu">
 <img src="assets/img/icerik-otomasyonu-akis.svg" width="980" height="200" loading="lazy" decoding="async" alt="Akış şeması: konu verilir, senaryo yazılır, seslendirme yapılır, video kurgulanır, TikTok, Instagram veya YouTube'da yayına alınır">
@@ -368,23 +400,18 @@
 </div>
 </div>
 </article>
-</section>
-
-<!-- TRY-ON -->
-<section class="yakinda" id="tryon" data-sis="tryon">
+<!-- Try-On: geliştirme aşamasında, küçük kart -->
+<div class="wrap">
+<aside class="tryon-kart gir" id="tryon">
 <a id="yakinda" aria-hidden="true"></a>
-<div class="wrap serit-in">
-<div class="serit-metin gir">
-<span class="rozet bekleme"><span class="nokta"></span>Yakında · geliştirme aşamasında</span>
-<h3 class="urun-bas"><img class="urun-ikon" src="assets/img/uzay/ikon/tryon.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span>Try-On — kıyafeti almadan önce üzerinizde görün</span></h3>
-<p>Butik ve küçük e-ticaret siteleri için "üzerinde dene" düğmesi: müşteri ürünü satın almadan önce kendi fotoğrafı üzerinde görüyor. Amaç iade oranını düşürmek ve kararsız müşteriyi ikna etmek.</p>
-<ul class="liste">
-<li>Teknolojinin çalıştığını kendi testlerimizde gösterdik.</li>
-<li>Bir müşteri sitesinde canlı çalışan sürüm henüz yok.</li>
-<li>İlk hedef: butik ve kadın giyim satan küçük mağazalar.</li>
-</ul>
-<a class="btn btn-2" href="mailto:founder@ironvisiontools.com?subject=Try-On%20haberdar%20et">Hazır olunca haberim olsun</a>
+<img src="assets/img/uzay/ikon/tryon.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+<div>
+<span class="rozet bekleme"><span class="nokta"></span>Geliştirme aşamasında</span>
+<h3>Try-On</h3>
+<p>Butik ve küçük e-ticaret siteleri için "üzerinde dene" düğmesi: müşteri ürünü almadan önce kendi fotoğrafı üzerinde görür. Bir müşteri sitesinde canlı çalışan sürüm henüz yok.</p>
+<a href="mailto:founder@ironvisiontools.com?subject=Try-On%20haberdar%20et">Hazır olunca haberim olsun</a>
 </div>
+</aside>
 </div>
 </section>
 
@@ -442,11 +469,11 @@
 </div>
 <div class="adimlar">
 <div class="adim gir"><div class="no">01</div><h3>Demo isteyin</h3>
-<p>Aşağıdaki formu doldurun ya da doğrudan e-posta atın. Bir iş günü içinde döneriz; ilk görüşme 20-30 dakika sürer ve ne yaptığınızı dinlemekle geçer.</p></div>
+<p>Aşağıdaki formu doldurun ya da doğrudan e-posta atın. Bir iş günü içinde, size uyan ürünü yazılı olarak ya da kısa bir videoyla anlatarak döneriz.</p></div>
 <div class="adim gir"><div class="no">02</div><h3>Kendi işinizde deneyin</h3>
-<p>Kurulumu biz yaparız, sizden teknik bir iş istemeyiz. VyroN Agents OS'ta önce tek bir işi devralıp sonucu birlikte görürüz; MoyMote'ta 7 gün ücretsiz denersiniz.</p></div>
+<p>Kurulumu biz yaparız, sizden teknik bir iş istemeyiz. Sesli ajan için size bir numara iletiriz: arar, sorunuzu sorar, nasıl cevap verdiğini dinlersiniz. VyroN Agents OS'ta önce tek bir işi devralıp sonucu birlikte görürüz; MoyMote'ta 7 gün ücretsiz denersiniz.</p></div>
 <div class="adim gir"><div class="no">03</div><h3>Beğenirseniz konuşuruz</h3>
-<p>Beğenmezseniz yükümlülük yok, kapatırız. Veriniz sizde kalır; isterseniz sistemden tamamen sileriz. Fiyatı ancak işinizi gördükten sonra konuşuruz.</p></div>
+<p>Beğenmezseniz yükümlülük yok, kapatırız. VyroN Agents OS'ta veriniz sizde kalır, isterseniz sistemden tamamen sileriz. Sesli ajanı sizin hesaplarınızda kurarız; aramalar kullandığınız telefon ve ses servislerinden geçer. Fiyatı ancak işinizi gördükten sonra konuşuruz.</p></div>
 </div>
 </div>
 </section>
@@ -526,6 +553,7 @@
 <a class="text-text-muted hover:text-primary-container transition-colors opacity-80 hover:opacity-100" href="iletisim.html">İletişim</a>
 </div>
 </div>
+<div class="ivt-gs-alt" data-gorunum-yeri></div>
 </footer>
 
 <!-- buyutec: gorsele tiklayinca tam ekran acilir (kutuphane yok) -->
@@ -606,20 +634,6 @@
   });
 })();
 
-/* mobil menü */
-(function () {
-  var b = document.getElementById('nav-ac'), m = document.getElementById('nav-mobil');
-  if (!b || !m) return;
-  b.addEventListener('click', function () {
-    var acik = m.classList.toggle('acik');
-    b.setAttribute('aria-expanded', acik ? 'true' : 'false');
-    b.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
-  });
-  m.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { m.classList.remove('acik'); b.setAttribute('aria-expanded', 'false'); }
-  });
-})();
-
 /* Sesli Şef: örnek konuşmayı dinle/durdur (otomatik oynatma yok) */
 (function () {
   var btn = document.getElementById('sesli-sef-oynat'), audio = document.getElementById('sesli-sef-audio');
@@ -672,4 +686,5 @@ window.addEventListener('load', function () {
 <script src="/js/moymote-urun.js" defer></script>
 <script src="/assets/js/kurulum.js?v=k3" defer></script>
 <script src="/gorunum/secici.js" defer></script>
+<script src="/assets/js/ust-menu.js" defer></script>
 </body></html>

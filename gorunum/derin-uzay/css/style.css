@@ -11,7 +11,7 @@
   --gut:clamp(16px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:88px;scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;min-height:100vh}
 body.fine-ptr,body.fine-ptr a,body.fine-ptr button{cursor:none}
 img{max-width:100%;display:block}
@@ -40,21 +40,8 @@ main{position:relative;z-index:2}
 .boot-bar i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .boot-num{font-size:34px;letter-spacing:.05em}
 
-/* üst çubuk */
-.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:18px;padding:14px var(--gut);background:rgba(2,4,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(160,185,215,.1)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand img{border-radius:50%}
-.brand-t{font-family:"Black Ops One",var(--sans);letter-spacing:.06em;font-size:17px;white-space:nowrap}
-.brand-t small{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.2em;margin-left:2px}
-.nav{display:flex;gap:26px;margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.nav a{text-decoration:none;color:var(--dim);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
-.nav a:hover,.nav a:focus-visible{color:var(--fg);border-color:var(--acc)}
-.tools{display:flex;gap:8px;align-items:center}
-.tbtn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fg);background:rgba(3,6,14,.55);border:1px solid var(--line);padding:8px 12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;border-radius:2px;backdrop-filter:blur(6px)}
-.tbtn:hover{border-color:var(--acc)}
-.tbtn .dot{width:7px;height:7px;border-radius:50%;background:#556;display:inline-block}
-.tbtn[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.tbtn.cta-s{background:var(--acc);color:#120a00;border-color:var(--acc);font-weight:700}
+/* üst menü: /assets/css/ust-menu.css. Artı işaretinin (100) ve açılışın (150) altında kalsın */
+body .um{z-index:60}
 
 /* genel tipografi */
 .wrap{width:min(1180px,100% - 2*var(--gut));margin:0 auto}
@@ -122,7 +109,6 @@ h3{font-size:clamp(20px,2vw,28px)}
 .fig.phone img,.fig.tall.port img{height:100%;flex:1}
 .fig.phone img{object-fit:contain;object-position:center}
 .fig figcaption{font-family:var(--mono);font-size:10.5px;line-height:1.4;color:var(--dim)}
-.fig.concept img{object-fit:contain;padding:10px;background:#07101f}
 .fig.chain{justify-content:center}
 .chain-l{list-style:none;display:flex;flex-direction:column;gap:0;font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 .chain-l li{position:relative;padding:12px 16px;border:1px solid var(--line);background:rgba(255,180,84,.05)}
@@ -149,6 +135,12 @@ h3{font-size:clamp(20px,2vw,28px)}
 .sh-bar{flex:1;height:1px;background:var(--line);position:relative}
 .sh-bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--acc);box-shadow:0 0 8px var(--acc)}
 .sh-n{color:var(--acc)}
+
+/* try-on: şeridin altında küçük kart */
+.tryon-k{display:flex;gap:16px;align-items:flex-start;max-width:720px;margin-top:40px;padding:18px 20px;border:1px dashed var(--line);background:var(--panel);backdrop-filter:blur(8px)}
+.tryon-k img{flex:none}
+.tryon-k h3{font-size:18px;margin:8px 0 4px}
+.tryon-k div>p:not(.cid){font-size:14px;color:#c3d0e0;margin-bottom:8px}
 
 /* osiloskop */
 .scope{margin-top:14px}
@@ -231,22 +223,16 @@ h3{font-size:clamp(20px,2vw,28px)}
 .strip.native .chain-l li+li{margin-top:0}.strip.native .chain-l li+li::before,.strip.native .chain-l li+li::after{display:none}
 
 @media (max-width:980px){
-  .nav{display:none}
-  .tools{margin-left:auto}
-  .tbtn{padding:7px 9px;font-size:10px}
-  .brand-t small{font-size:9px;letter-spacing:.12em}
   .stages{grid-template-columns:1fr 1fr}
   .wgrid,.sgrid,.facts{grid-template-columns:1fr}
   .gauge{display:none}
 }
 @media (max-width:560px){
   .stages{grid-template-columns:1fr}
-  .tbtn.cta-s{display:none}
   .targets{bottom:56px}
   .targets a{padding:7px 10px;font-size:11px}
   .scrollhint{display:none}
   .hero{padding-top:96px;padding-bottom:250px}
-  .brand-t{font-size:14px}
 }
 @media (pointer:coarse){.reticle .ret-read{display:none}}
 

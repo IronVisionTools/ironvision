@@ -1,8 +1,7 @@
 # Görsel kaynakları — SAHAN
 
-Tüm fotoğraflar Pexels License (https://www.pexels.com/license/) altında,
-`~/vyron/tools/pexels-foto.py` ile indirildi (webp, ≤62 KB, gerçek fotoğrafçı
-adı API'den otomatik çekildi). Tekrar eden görsel yok, "editorial use only"
+Tüm fotoğraflar Pexels License (https://www.pexels.com/license/) altında
+(webp, ≤62 KB). Tekrar eden görsel yok, "editorial use only"
 etiketli kayıt alınmadı, tanınabilir yüz yok.
 
 | Dosya | Pexels # | Fotoğrafçı | Sayfa |
@@ -18,12 +17,7 @@ etiketli kayıt alınmadı, tanınabilir yüz yok.
 | `gorseller/kurs-tatli.webp` | 35546720 | Loifotos | pexels.com/photo/35546720/ |
 
 ## Video
-Bu sitede video KULLANILMADI. Sebep: Pexels'in fotoğraf API'sine
-(`pexels-foto.py`) karşılık gelen, bu filoda hazır bir "Pexels Videos indir +
-ffmpeg ≤2,5 MB webm" aracı yoktu; bu boru hattını sıfırdan kurmak yerine süre
-imza öğeye (TADIM ŞERİDİ) ve teknik doğrulamaya ayrıldı. Uydurma/uygunsuz
-kaynak video koymaktansa hiç koymamak tercih edildi — brief de bunu açıkça
-serbest bırakıyor ("uygun lisanslı video bulunamazsa video koyma").
+Bu sitede video kullanılmadı.
 
 ## Fontlar
 `fonts/LICENSE.txt` — Fontshare ITF Free (Gambetta 500/600, Switzer 400/500),

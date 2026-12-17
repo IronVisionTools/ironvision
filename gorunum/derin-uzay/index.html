@@ -2,15 +2,25 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="canonical" href="https://ironvisiontools.com/gorunum/derin-uzay/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://ironvisiontools.com/">
 <meta name="theme-color" content="#02040a">
 <title>IRON VISION tools — Gözlemevi</title>
-<meta name="description" content="Yapay zekâ ajanları, sesli yönetim ve otomasyon: VyroN Agents OS, Sesli Şef, MoyMote, sosyal medya otomasyonu.">
+<meta name="description" content="Sesli ajan telefonunuzu açar, siparişi alır. Yanında VyroN Agents OS, Sesli Şef, MoyMote ve sosyal medya otomasyonu. IRON VISION tools, Derin Uzay görünümü.">
+<meta property="og:site_name" content="IRON VISION">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IRON VISION tools — Gözlemevi">
+<meta property="og:description" content="Sesli ajan telefonunuzu açar, siparişi alır. Yanında VyroN Agents OS, Sesli Şef, MoyMote ve sosyal medya otomasyonu. IRON VISION tools, Derin Uzay görünümü.">
+<meta property="og:url" content="https://ironvisiontools.com/">
+<meta property="og:image" content="https://ironvisiontools.com/assets/img/og-uzay.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/goz-logo-104.webp" type="image/webp">
 <link rel="apple-touch-icon" href="img/goz-logo.png">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/assets/css/ust-menu.css">
 </head>
 <body class="booting">
 
@@ -45,19 +55,37 @@
 <!-- sol: derinlik göstergesi -->
 <div class="gauge" aria-hidden="true"><span class="gauge-t">Z</span><div class="gauge-bar"><i id="gauge-fill"></i></div><span class="gauge-n" id="gauge-n">0.00</span></div>
 
-<header class="top" id="top">
-  <a class="brand" href="#top" aria-label="IRON VISION tools"><img src="img/goz-logo-104.webp" width="34" height="34" alt=""><span class="brand-t">IRON VISION <small>tools</small></span></a>
-  <nav class="nav" aria-label="Ana gezinme">
-    <a href="#urunler" data-lock="LINK" data-i18n="nav.products">Ürünler</a>
-    <a href="#tryon" data-go-card="5" data-lock="LINK" data-i18n="nav.tryon">Try-On</a>
-    <a href="https://ironvisiontools.com/blog/index.html" data-lock="LINK" data-i18n="nav.blog">Blog</a>
-    <a href="#hakkinda" data-lock="LINK" data-i18n="nav.about">Hakkında</a>
-  </nav>
-  <div class="tools">
-    <button class="tbtn" id="snd" type="button" aria-pressed="false" data-lock="SES / SOUND"><span class="dot"></span><span id="snd-t" data-i18n="snd.off">SES KAPALI</span></button>
-    <button class="tbtn" id="lang" type="button" data-lock="TR / EN" aria-label="Switch language"><span id="lang-t">EN</span></button>
-    <a class="tbtn cta-s" href="/#contact" data-demo data-lock="DEMO" data-i18n="cta.demo">Demo İste</a>
-  </div>
+<header class="um" id="top">
+<div class="um-ic">
+<a class="um-marka" href="#top" aria-label="IRON VISION tools"><img src="/assets/goz-logo-104.webp" width="44" height="44" alt=""><span class="um-yazi"><span class="um-ad">IRON <i>VISION</i></span><span class="um-tools">tools</span></span></a>
+<nav class="um-bag" aria-label="Ana menü">
+<a data-go-card="0" data-lock="LINK" data-i18n="um.ajan" href="#sesli-ajan">Sesli Ajan</a>
+<a data-lock="LINK" data-i18n="um.urun" href="#urunler">Ürünler</a>
+<a data-lock="LINK" data-i18n="um.nasil" href="#surec">Nasıl çalışır</a>
+<a data-en="/en/blog/" data-lock="LINK" href="/blog/index.html">Blog</a>
+<a data-en="/en/hakkinda.html" data-lock="LINK" data-i18n="um.hak" href="/hakkinda.html">Hakkında</a>
+</nav>
+<div class="um-sag">
+<button class="um-ses" id="snd" type="button" aria-pressed="false" data-lock="SES / SOUND"><span aria-hidden="true">♪</span><i aria-hidden="true"></i><span class="um-gizli" data-snd-t data-i18n="snd.off">SES KAPALI</span></button>
+<button class="um-dil" id="lang" type="button" data-lock="TR / EN" aria-label="Switch language"><span id="lang-t">EN</span></button>
+<a class="um-demo" data-en="/en/#contact" data-lock="DEMO" data-i18n="um.demo" href="/#contact">Demo İste</a>
+<button class="um-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="um-panel"><span></span></button>
+</div>
+</div>
+<nav class="um-panel" id="um-panel" aria-label="Telefon menüsü">
+<a data-go-card="0" data-lock="LINK" data-i18n="um.ajan" href="#sesli-ajan">Sesli Ajan</a>
+<a data-go-card="1" data-lock="LINK" href="#agentos">VyroN Agents OS</a>
+<a data-go-card="3" data-lock="LINK" data-i18n="um.sef" href="#sesli-sef">Sesli Şef</a>
+<a data-go-card="4" data-lock="LINK" href="#moymote">MoyMote</a>
+<a data-go-card="5" data-lock="LINK" data-i18n="um.sos" href="#sosyal-medya">Sosyal medya otomasyonu</a>
+<a data-lock="LINK" data-i18n="um.nasil" href="#surec">Nasıl çalışır</a>
+<a data-en="/en/blog/" data-lock="LINK" href="/blog/index.html">Blog</a>
+<a data-en="/en/hakkinda.html" data-lock="LINK" data-i18n="um.hak" href="/hakkinda.html">Hakkında</a>
+<button type="button" data-tikla="#snd" data-snd-t data-i18n="snd.off">SES KAPALI</button>
+<button type="button" data-tikla="#lang" data-i18n="um.dil">English</button>
+<div data-gorunum-yeri></div>
+<a class="um-demo" data-en="/en/#contact" data-lock="DEMO" data-i18n="um.demo" href="/#contact">Demo İste</a>
+</nav>
 </header>
 
 <main id="icerik">
@@ -75,11 +103,11 @@
     <p class="meta" data-i18n="hero.meta">Türkiye merkezli · Nisan 2026'dan beri · kurulumu biz yaparız</p>
   </div>
   <ul class="targets" aria-label="Ürünler">
-    <li><a href="#agentos" data-go-card="0" data-lock="HEDEF 01 · AGENTS OS"><b>01</b> VyroN Agents OS</a></li>
-    <li><a href="#sesli-sef" data-go-card="2" data-lock="HEDEF 02 · SESLİ ŞEF"><b>02</b> <span data-i18n="t.sef">Sesli Şef</span></a></li>
-    <li><a href="#moymote" data-go-card="3" data-lock="HEDEF 03 · MOYMOTE"><b>03</b> MoyMote</a></li>
-    <li><a href="#sosyal-medya" data-go-card="4" data-lock="HEDEF 04 · SOSYAL"><b>04</b> <span data-i18n="t.social">Sosyal medya otomasyonu</span></a></li>
-    <li><a href="#tryon" data-go-card="5" data-lock="HEDEF 05 · TRY-ON"><b>05</b> Try-On</a></li>
+    <li><a href="#sesli-ajan" data-go-card="0" data-lock="HEDEF 01 · SESLİ AJAN"><b>01</b> <span data-i18n="um.ajan">Sesli Ajan</span></a></li>
+    <li><a href="#agentos" data-go-card="1" data-lock="HEDEF 02 · AGENTS OS"><b>02</b> VyroN Agents OS</a></li>
+    <li><a href="#sesli-sef" data-go-card="3" data-lock="HEDEF 03 · SESLİ ŞEF"><b>03</b> <span data-i18n="t.sef">Sesli Şef</span></a></li>
+    <li><a href="#moymote" data-go-card="4" data-lock="HEDEF 04 · MOYMOTE"><b>04</b> MoyMote</a></li>
+    <li><a href="#sosyal-medya" data-go-card="5" data-lock="HEDEF 05 · SOSYAL"><b>05</b> <span data-i18n="t.social">Sosyal medya otomasyonu</span></a></li>
   </ul>
   <div class="scrollhint" aria-hidden="true"><span data-i18n="hero.scroll">KAYDIR · DERİNLEŞ</span><i></i></div>
 </section>
@@ -94,11 +122,33 @@
     </div>
     <div class="strip-track" id="strip-track" tabindex="-1">
 
-      <!-- görev 01: Agents OS -->
-      <article class="card" id="agentos" data-lock="GÖREV 01 · AGENTS OS">
+      <!-- görev 01: Sesli Ajan -->
+      <article class="card" id="sesli-ajan" data-lock="GÖREV 01 · SESLİ AJAN">
+        <figure class="fig tall land"><img src="/assets/img/ses/ahize-b-720.webp" width="720" height="540" loading="lazy" decoding="async" data-i18n-alt="j.alt" alt="Siyah ve mavi baskı dokusunda bir telefon ahizesi ve yanında ses dalgası çizgileri"><figcaption data-i18n="j.cap">Telefon çalar, ajan açar.</figcaption></figure>
+        <div class="body">
+          <p class="cid"><span class="cn" data-i18n="c.n1">GÖREV 01</span><span class="tag order" data-i18n="j.tag">Sipariş üzerine kurulur</span></p>
+          <h3 data-decode data-i18n="um.ajan">Sesli Ajan</h3>
+          <p data-i18n="j.p">Saat 21.40. Dükkân kapanalı saatler olmuş, telefon çalıyor, biri sipariş vermek istiyor. Kurduğumuz sesli ajan o telefonu açar: soruyu cevaplar, siparişi alır, ödeme bağlantısını yollar. Siz sabah geldiğinizde sipariş mağazanızda, aramaların kısa özeti e&#8209;postanızda durur.</p>
+          <ul class="list">
+            <li data-i18n="j.l1">Ürün, hizmet ve çalışma saati sorularını cevaplar.</li>
+            <li data-i18n="j.l2">Siparişi alır, vergiyi ve kargoyu hesaplar, mağazanızda oluşturur.</li>
+            <li data-i18n="j.l3">Ödeme bağlantısını e&#8209;postayla, isteyene SMS’le de gönderir.</li>
+            <li data-i18n="j.l4">Randevu ya da rezervasyon isteğini alır.</li>
+            <li data-i18n="j.l5">Konu bir insana kalmışsa aramayı ekibinize aktarır.</li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="/#contact" data-demo data-lock="DEMO" data-i18n="cta.demo">Demo İste</a>
+            <a class="btn" href="https://www.upwork.com/freelancers/~01b24fb5f2df18b95f" target="_blank" rel="noopener" data-lock="LINK" data-i18n="j.up">Upwork profilimiz</a>
+          </div>
+          <p class="fine" data-i18n="j.not">Kurulumun tamamını biz yaparız. Önce dinlemek isterseniz demo isteyin, arayıp deneyebileceğiniz numarayı size iletelim.</p>
+        </div>
+      </article>
+
+      <!-- görev 02: Agents OS -->
+      <article class="card" id="agentos" data-lock="GÖREV 02 · AGENTS OS">
         <figure class="fig tall land"><img src="img/agentos-gorev-700.webp" width="700" height="486" loading="lazy" decoding="async" data-i18n-alt="a.alt1" alt="VyroN Agents OS görev paneli: sizi bekleyen işler ve ajanların bitirdiği işler listesi, durum etiketleriyle"><figcaption data-i18n="a.cap1">Görev paneli — sizi bekleyenler ve ajanların bitirdiği işler</figcaption></figure>
         <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n1">GÖREV 01</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
+          <p class="cid"><span class="cn" data-i18n="c.n2">GÖREV 02</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
           <h3 data-decode>VyroN Agents OS</h3>
           <p data-i18n="a.p">Tekrar eden işleri devralan otomasyon sistemi. Ajanlar mail kutusunu tarar, günlük özet çıkarır, yedek alır ve doğrular, maliyeti izler. Siz tek panelden bakarsınız; komutu Telegram'dan da verebilirsiniz.</p>
           <ul class="list">
@@ -110,17 +160,17 @@
           </ul>
           <div class="btns">
             <a class="btn primary" href="https://demo.ironvisiontools.com/" target="_blank" rel="noopener" data-lock="LINK" data-i18n="a.demo">Canlı demoyu dene</a>
-            <a class="btn" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS%20tan%C4%B1t%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi" data-lock="LINK" data-i18n="a.intro">Tanıtım görüşmesi</a>
+            <a class="btn" href="mailto:founder@ironvisiontools.com?subject=VyroN%20Agents%20OS" data-lock="LINK" data-i18n="a.intro">Yazılı anlatım isteyin</a>
           </div>
           <p class="fine" data-i18n="a.demonote">Misafir girişiyle açılır, kurulum gerekmez</p>
         </div>
       </article>
 
-      <!-- görev 01b: Agents OS içindeki hatlar -->
-      <article class="card" id="agentos-hatlar" data-lock="GÖREV 01 · HATLAR">
+      <!-- görev 02b: Agents OS içindeki hatlar -->
+      <article class="card" id="agentos-hatlar" data-lock="GÖREV 02 · HATLAR">
         <figure class="fig tall port"><img src="img/agentos-ana-700.webp" width="700" height="960" loading="lazy" decoding="async" data-i18n-alt="a.alt2" alt="VyroN Agents OS ana sayfası baştan sona: derin uzay açılış ekranı, proje kartları, kullanım sayaçları, günlük ve gece analizi"><figcaption data-i18n="a.cap2">VyroN Agents OS ana sayfası — baştan aşağı kendi sistemimizin ekranı, kayıtlar temsilî veriyle</figcaption></figure>
         <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n1b">GÖREV 01 · HATLAR</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
+          <p class="cid"><span class="cn" data-i18n="c.n2b">GÖREV 02 · HATLAR</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
           <h3 data-decode data-i18n="a.h2">Agents OS'un içindeki hatlar</h3>
           <ul class="list">
             <li data-i18n="a.m1"><strong>Otomatik Arşivleme:</strong> YouTube kanallarını ve web sitelerini transkript ve görselleriyle indirir, doğal dille aranabilir hale getirir.</li>
@@ -133,11 +183,11 @@
         </div>
       </article>
 
-      <!-- görev 02: Sesli Şef -->
-      <article class="card" id="sesli-sef" data-lock="GÖREV 02 · SESLİ ŞEF">
+      <!-- görev 03: Sesli Şef -->
+      <article class="card" id="sesli-sef" data-lock="GÖREV 03 · SESLİ ŞEF">
         <figure class="fig phone"><img src="img/sesli-sef-dinliyor-600.webp" width="600" height="1229" loading="lazy" decoding="async" data-i18n-alt="s.alt1" alt="Sesli Şef arayüzü tasarım maketi: mikrofon açık, 'Dinliyor…' durumu, örnek sohbet akışı"><figcaption data-i18n="s.cap">Tasarım maketi — gerçek uygulama arayüzü, tamamen uydurma içerik; gerçek kayıt değildir</figcaption></figure>
         <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n2">GÖREV 02</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
+          <p class="cid"><span class="cn" data-i18n="c.n3">GÖREV 03</span><span class="tag live" data-i18n="tag.live">Canlı — her gün kendimiz kullanıyoruz</span></p>
           <h3 data-decode data-i18n="s.h">Sesli Şef</h3>
           <p data-i18n="s.p">Ses→yazı dikte aracı değildir: terminaldeki yapay zekâ ajanınızla (Claude Code, ChatGPT, Codex) karşılıklı ve Türkçe konuşursunuz — siz sesle söylersiniz, ajan sesli cevap verir. Bir süre sonra ekrana hiç bakmadan, dinleyip konuşarak çalışmaya devam edersiniz.</p>
           <ul class="list">
@@ -158,11 +208,11 @@
         </div>
       </article>
 
-      <!-- görev 03: MoyMote -->
-      <article class="card" id="moymote" data-lock="GÖREV 03 · MOYMOTE">
+      <!-- görev 04: MoyMote -->
+      <article class="card" id="moymote" data-lock="GÖREV 04 · MOYMOTE">
         <figure class="fig phone"><img id="moy-img" src="img/b050-tr.webp" width="600" height="1298" loading="lazy" decoding="async" data-i18n-alt="m.alt" alt="Koyu görünümde MoyMote telefon paneli, parlaklık %50"><figcaption data-i18n="m.cap">MoyMote telefon paneli, parlaklık %50</figcaption></figure>
         <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n3">GÖREV 03</span><span class="tag live" data-i18n="tag.store">Microsoft Store'da</span></p>
+          <p class="cid"><span class="cn" data-i18n="c.n4">GÖREV 04</span><span class="tag live" data-i18n="tag.store">Microsoft Store'da</span></p>
           <h3 data-decode>MoyMote</h3>
           <p data-i18n="m.p">Harici monitörünün parlaklığını, mavi ışığını ve HDR'ını telefonundan ya da Windows'tan değiştir; monitörün arkasındaki düğmelere uzanmadan. Telefona uygulama kurulmaz: bilgisayardaki kare kodu okutursun, panel tarayıcıda açılır.</p>
           <ul class="list">
@@ -177,8 +227,8 @@
         </div>
       </article>
 
-      <!-- görev 04: Sosyal medya otomasyonu (+ video kolu) -->
-      <article class="card" id="sosyal-medya" data-lock="GÖREV 04 · SOSYAL MEDYA">
+      <!-- görev 05: Sosyal medya otomasyonu (+ video kolu) -->
+      <article class="card" id="sosyal-medya" data-lock="GÖREV 05 · SOSYAL MEDYA">
         <figure class="fig chain" aria-label="Akış: konu → senaryo → ses → video → yayın">
           <ol class="chain-l">
             <li data-i18n="v.f1">konu</li><li data-i18n="v.f2">senaryo</li><li data-i18n="v.f3">ses</li><li data-i18n="v.f4">video</li><li data-i18n="v.f5">yayın</li>
@@ -186,7 +236,7 @@
           <figcaption data-i18n="v.flow">Akış: konu → senaryo → ses → video → yayın</figcaption>
         </figure>
         <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n4">GÖREV 04</span><span class="tag order" data-i18n="tag.order">Sipariş üzerine kurulur</span></p>
+          <p class="cid"><span class="cn" data-i18n="c.n5">GÖREV 05</span><span class="tag order" data-i18n="tag.order">Sipariş üzerine kurulur</span></p>
           <h3 data-decode data-i18n="t.social">Sosyal medya otomasyonu</h3>
           <p data-i18n="o.p">İşletmenizin sosyal medya yönetimini sizin yerinize yürüten sistem: paylaşım metinlerini hazırlar, yayın takvimini kurar ve içeriği birden çok platforma yayına alır. Siz markanızın sesini ve konuları belirlersiniz; gerisi düzenli akar.</p>
           <ul class="list">
@@ -196,27 +246,11 @@
             <li data-i18n="o.l4">Markaya uyarlama, hesap bağlantıları ve ilk ısınma dönemini biz yönetiriz.</li>
           </ul>
           <div class="sub">
-            <p class="cid"><span class="cn" data-i18n="v.sub">Alt dal</span></p>
+            <p class="cid"><span class="cn" data-i18n="v.sub">Alt dal</span><span class="tag soon" data-i18n="tag.soon">Yakında · geliştirme aşamasında</span></p>
             <h4 data-i18n="v.h">Video otomasyonu</h4>
             <p data-i18n="v.p">Aynı akışın video kolu: sadece bir konu verirsiniz; araç o konudan senaryo yazar, seslendirme yapar, videoyu kurgular ve paylaşım metniyle birlikte yayına alır. Kısa dikey videolardan 40 dakikalık uzun içeriklere kadar üretim yapar.</p>
           </div>
           <div class="btns"><a class="btn primary" href="mailto:founder@ironvisiontools.com?subject=Sosyal%20medya%20otomasyonu" data-lock="DEMO" data-i18n="o.demo">Bu ürün için demo iste</a></div>
-        </div>
-      </article>
-
-      <!-- görev 05: Try-On -->
-      <article class="card" id="tryon" data-lock="GÖREV 05 · TRY-ON">
-        <figure class="fig concept"><img src="img/tryon-konsept.svg" width="400" height="500" loading="lazy" decoding="async" data-i18n-alt="y.alt" alt="Try-On konsept görseli — ürün ekranı değildir"><figcaption data-i18n="y.cap">Konsept görseli — ürün ekranı değildir</figcaption></figure>
-        <div class="body">
-          <p class="cid"><span class="cn" data-i18n="c.n5">GÖREV 05</span><span class="tag soon" data-i18n="tag.soon">Yakında · geliştirme aşamasında</span></p>
-          <h3 data-decode data-i18n="y.h">Try-On — kıyafeti almadan önce üzerinizde görün</h3>
-          <p data-i18n="y.p">Butik ve küçük e-ticaret siteleri için "üzerinde dene" düğmesi: müşteri ürünü satın almadan önce kendi fotoğrafı üzerinde görüyor. Amaç iade oranını düşürmek ve kararsız müşteriyi ikna etmek.</p>
-          <ul class="list">
-            <li data-i18n="y.l1">Teknolojinin çalıştığını kendi testlerimizde gösterdik.</li>
-            <li data-i18n="y.l2">Bir müşteri sitesinde canlı çalışan sürüm henüz yok.</li>
-            <li data-i18n="y.l3">İlk hedef: butik ve kadın giyim satan küçük mağazalar.</li>
-          </ul>
-          <div class="btns"><a class="btn" href="mailto:founder@ironvisiontools.com?subject=Try-On%20haberdar%20et" data-lock="LINK" data-i18n="y.notify">Hazır olunca haberim olsun</a></div>
         </div>
       </article>
     </div>
@@ -227,6 +261,17 @@
     </div>
   </div>
 </section>
+
+<!-- Try-On: geliştirme aşamasında, ürünlerin altında küçük kart -->
+<aside class="wrap tryon-k" id="tryon" data-lock="TRY-ON">
+  <img src="/assets/img/uzay/ikon/tryon.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+  <div>
+    <p class="cid"><span class="tag soon" data-i18n="y.tag">Geliştirme aşamasında</span></p>
+    <h3>Try-On</h3>
+    <p data-i18n="y.p">Butik ve küçük e-ticaret siteleri için "üzerinde dene" düğmesi: müşteri ürünü almadan önce kendi fotoğrafı üzerinde görür. Bir müşteri sitesinde canlı çalışan sürüm henüz yok.</p>
+    <a class="tl" href="mailto:founder@ironvisiontools.com?subject=Try-On" data-lock="LINK" data-i18n="y.notify">Hazır olunca haberim olsun</a>
+  </div>
+</aside>
 
 <!-- 03 AKIŞ: sinyal hattı / osiloskop -->
 <section class="flow" id="akis" aria-labelledby="akis-h">
@@ -311,9 +356,9 @@
     <h2 id="surec-h" data-decode data-i18n="h.h">Üç adım, sürpriz yok</h2>
     <p class="note" data-i18n="h.p">Sözleşme, kurulum ücreti ve uzun toplantılarla başlamıyoruz. Önce çalıştığını görüyorsunuz.</p>
     <ol class="sgrid">
-      <li data-lock="ADIM 01"><span class="sn">01</span><h3 data-i18n="h.s1">Demo isteyin</h3><p data-i18n="h.s1p">Doğrudan e-posta atın. Bir iş günü içinde döneriz; ilk görüşme 20-30 dakika sürer ve ne yaptığınızı dinlemekle geçer.</p></li>
-      <li data-lock="ADIM 02"><span class="sn">02</span><h3 data-i18n="h.s2">Kendi işinizde deneyin</h3><p data-i18n="h.s2p">Kurulumu biz yaparız, sizden teknik bir iş istemeyiz. VyroN Agents OS'ta önce tek bir işi devralıp sonucu birlikte görürüz; MoyMote'ta 7 gün ücretsiz denersiniz.</p></li>
-      <li data-lock="ADIM 03"><span class="sn">03</span><h3 data-i18n="h.s3">Beğenirseniz konuşuruz</h3><p data-i18n="h.s3p">Beğenmezseniz yükümlülük yok, kapatırız. Veriniz sizde kalır; isterseniz sistemden tamamen sileriz. Fiyatı ancak işinizi gördükten sonra konuşuruz.</p></li>
+      <li data-lock="ADIM 01"><span class="sn">01</span><h3 data-i18n="h.s1">Demo isteyin</h3><p data-i18n="h.s1p">Doğrudan e-posta atın. Bir iş günü içinde, size uyan ürünü yazılı olarak ya da kısa bir videoyla anlatarak döneriz.</p></li>
+      <li data-lock="ADIM 02"><span class="sn">02</span><h3 data-i18n="h.s2">Kendi işinizde deneyin</h3><p data-i18n="h.s2p">Kurulumu biz yaparız, sizden teknik bir iş istemeyiz. Sesli ajan için size bir numara iletiriz: arar, sorunuzu sorar, nasıl cevap verdiğini dinlersiniz. VyroN Agents OS'ta önce tek bir işi devralıp sonucu birlikte görürüz; MoyMote'ta 7 gün ücretsiz denersiniz.</p></li>
+      <li data-lock="ADIM 03"><span class="sn">03</span><h3 data-i18n="h.s3">Beğenirseniz konuşuruz</h3><p data-i18n="h.s3p">Beğenmezseniz yükümlülük yok, kapatırız. VyroN Agents OS'ta veriniz sizde kalır, isterseniz sistemden tamamen sileriz. Sesli ajanı sizin hesaplarınızda kurarız; aramalar kullandığınız telefon ve ses servislerinden geçer. Fiyatı ancak işinizi gördükten sonra konuşuruz.</p></li>
     </ol>
   </div>
 </section>
@@ -346,7 +391,7 @@
   <div class="finale-in">
     <p class="label" data-i18n="z.label">İLETİŞİM</p>
     <h2 id="son-h" class="big" data-decode data-i18n="z.h">Demo İste</h2>
-    <p class="lead" data-i18n="z.p">Bir iş günü içinde döneriz; ilk görüşme 20-30 dakika sürer ve ne yaptığınızı dinlemekle geçer.</p>
+    <p class="lead" data-i18n="z.p">Bir iş günü içinde, size uyan ürünü yazılı olarak ya da kısa bir videoyla anlatarak döneriz.</p>
     <div class="btns center">
       <a class="btn primary xl" href="/#contact" data-demo data-lock="DEMO" data-i18n="cta.demo">Demo İste</a>
       <button class="btn" id="again" type="button" data-lock="↺" data-i18n="z.again">↑ Başa dön</button>
@@ -356,11 +401,12 @@
   <footer class="foot">
     <span>© 2026 IRON VISION tools</span>
     <nav aria-label="Alt bağlantılar">
-      <a href="https://ironvisiontools.com/hakkinda.html" data-i18n="nav.about">Hakkında</a>
-      <a href="https://ironvisiontools.com/iletisim.html" data-i18n="nav.contact">İletişim</a>
-      <a href="https://ironvisiontools.com/gizlilik.html" data-i18n="nav.privacy">Gizlilik</a>
-      <a href="https://ironvisiontools.com/sartlar.html" data-i18n="nav.terms">Şartlar</a>
+      <a href="/hakkinda.html" data-en="/en/hakkinda.html" data-i18n="nav.about">Hakkında</a>
+      <a href="/iletisim.html" data-en="/en/contact/" data-i18n="nav.contact">İletişim</a>
+      <a href="/gizlilik.html" data-en="/en/privacy/" data-i18n="nav.privacy">Gizlilik</a>
+      <a href="/sartlar.html" data-en="/en/terms/" data-i18n="nav.terms">Şartlar</a>
     </nav>
+    <div class="ivt-gs-alt" data-gorunum-yeri></div>
   </footer>
 </section>
 </main>
@@ -369,5 +415,6 @@
 <script src="js/gl.js"></script>
 <script src="js/ui.js"></script>
 <script src="/gorunum/secici.js" defer></script>
+<script src="/assets/js/ust-menu.js" defer></script>
 </body>
 </html>

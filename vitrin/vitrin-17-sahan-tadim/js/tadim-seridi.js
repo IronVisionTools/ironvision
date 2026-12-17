@@ -3,7 +3,7 @@
  * normal akışta okunabilir. Bu script yalnız üç koşul birden sağlanınca
  * (GSAP+ScrollTrigger yüklü, masaüstü genişliği, hareket kısıtlı değil)
  * şeridi yatay pinlenmiş hâle YÜKSELTİR — kütüphanede karşılığı olmayan,
- * bu site için sıfırdan yazılmış bir bileşendir (bkz. rapor.md).
+ * bu site için sıfırdan yazılmış bir bileşendir.
  */
 (function () {
   "use strict";

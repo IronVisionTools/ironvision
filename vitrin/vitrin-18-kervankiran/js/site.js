@@ -358,7 +358,7 @@
   })();
 
   /* ─── REZERVASYON FORMU ──────────────────────────────────────────────
-   * Kural (02.09 denetimi, bulgu S-1): sunucudan 2xx dönmediği sürece
+   * Kural: sunucudan 2xx dönmediği sürece
    * kullanıcıya ASLA "teşekkürler" gösterilmez. Hata hâlinde ne olduğu
    * söylenir ve çalışan bir alternatif (e-posta) verilir. */
   var UC_NOKTA = 'https://vitrin-form.erdemirigiz.workers.dev/';
@@ -492,7 +492,7 @@
     // transform/opacity (bilinçli istisna: acilan görselinde clip-path) ve
     // tümü gsap.from()/fromTo() — GSAP hiç koşmazsa (?noanim, hata,
     // reduced-motion) CSS'te bunlara karşılık gelen hiçbir gizleme kuralı
-    // yok, sayfa olduğu gibi tam görünür kalır (rapor.md 4/1 dersi).
+    // yok, sayfa olduğu gibi tam görünür kalır.
     if (window.ScrollTrigger) {
       gs.registerPlugin(window.ScrollTrigger);
 

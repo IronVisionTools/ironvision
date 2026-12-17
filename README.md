@@ -1,35 +1,28 @@
 # ironvisiontools.com
 
-Source of the Iron Vision Tools website, served by GitHub Pages at
+Source of the IRON VISION tools website, served by GitHub Pages at
 **[ironvisiontools.com](https://ironvisiontools.com)**.
 
-Iron Vision Tools builds practical AI tools for small businesses in Türkiye —
-appointment bots, fast business websites, and automation that a shop owner can
-actually operate.
+IRON VISION builds AI tools for businesses and sets them up for the customer.
 
 ## What is in here
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Landing page: products, how we work, demo request |
-| `vitrin/` | 18 live demo business sites + the [Atölye showcase](https://ironvisiontools.com/vitrin/odul-01-vyron-atolye/) |
-| `iletisim.html` | Contact |
-| `gizlilik.html`, `gizlilik-politikasi-lav.html`, `hesap-silme-lav.html` | Privacy policies and account-deletion page required by the app stores / Meta |
-| `assets/`, `js/` | Images, fonts, and the small amount of JavaScript the site uses |
+| `index.html`, `en/` | Home page in Turkish and English |
+| `gorunum/` | Two alternative views of the home page: Orbit and Deep Space |
+| `blog/`, `hakkinda.html`, `iletisim.html` | Blog, about, contact |
+| `gizlilik.html`, `sartlar.html` | Privacy policy and terms |
+| `vitrin/` | Sample sites for fictional brands |
+| `assets/`, `js/` | Images, fonts, styles and scripts |
 
-## How it is built
+Hand-written static HTML. No build server, no tracking scripts. A push to `main`
+publishes the site; the `CNAME` file holds the custom domain.
 
-Hand-written static HTML with Tailwind classes compiled into a single stylesheet.
-No build server, no framework, no tracking scripts. A push to `main` publishes the
-site; the `CNAME` file holds the custom domain.
+## Products
 
-## Products shown here
-
-- **AIrandevu** — WhatsApp appointment bot for barbers and hair salons (pilot)
-- **Website showcase** — static business sites produced from a shared template set
-- **VyroN Agents OS** — automation system (task board, watchdogs, scheduled jobs)
-- **Sesli Şef** — voice interface for terminal-based AI agents
+Voice Agent, VyroN Agents OS, Voice Chief (Sesli Şef), MoyMote, social media automation.
 
 ## Contact
 
-Demo requests and everything else via [ironvisiontools.com](https://ironvisiontools.com).
+founder@ironvisiontools.com

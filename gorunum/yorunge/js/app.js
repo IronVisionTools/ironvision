@@ -11,27 +11,27 @@ const LANG_KEY = 'ivt-a-lang';
 const I18N = {
   tr: {
     title: 'IRON VISION tools — Yörünge',
-    sats: ['VyroN Agents OS', 'Sesli Şef', 'MoyMote', 'Sosyal medya otomasyonu', 'Try-On'],
-    status: ['Canlı', 'Canlı', 'Microsoft Store', 'Sipariş üzerine', 'Yakında'],
+    sats: ['Sesli Ajan', 'VyroN Agents OS', 'Sesli Şef', 'MoyMote', 'Sosyal medya otomasyonu'],
+    status: ['Sipariş üzerine', 'Canlı', 'Canlı', 'Microsoft Store', 'Sipariş üzerine'],
     nodes: [
+      ['Arayan', 'Sesli ajan', 'Cevap', 'Sipariş', 'Ekibiniz', 'Ödeme bağlantısı'],
       ['Tetikleyici', 'Ajan', 'Yapılan iş', 'Panel'],
       ['Siz (ses)', 'Yerel yazıya çevirme', 'Terminal ajanı', 'Sesli cevap'],
       ['Telefon / Windows', 'Panel (tarayıcı)', 'Harici monitör', 'Parlaklık', 'Mavi ışık', 'HDR'],
       ['Konu + marka sesi', 'Metin', 'Takvim', 'Yayın', '', 'Birden çok platform', ''],
-      ['Müşteri fotoğrafı', 'Üzerinde dene', 'Ürün'],
     ],
     scroll: 'Kaydır', jump: 'Ürüne git: ',
   },
   en: {
     title: 'IRON VISION tools — Orbit',
-    sats: ['VyroN Agents OS', 'Voice Chief', 'MoyMote', 'Social media automation', 'Try-On'],
-    status: ['Live', 'Live', 'Microsoft Store', 'On request', 'Coming soon'],
+    sats: ['Voice Agent', 'VyroN Agents OS', 'Voice Chief', 'MoyMote', 'Social media automation'],
+    status: ['Built to order', 'Live', 'Live', 'Microsoft Store', 'On request'],
     nodes: [
+      ['Caller', 'Voice agent', 'Answer', 'Order', 'Your team', 'Payment link'],
       ['Trigger', 'Agent', 'The work', 'Panel'],
       ['You (voice)', 'Local speech-to-text', 'Terminal agent', 'Spoken answer'],
       ['Phone / Windows', 'Panel (browser)', 'External monitor', 'Brightness', 'Blue light', 'HDR'],
       ['Topic + brand voice', 'Copy', 'Calendar', 'Publish', '', 'Several platforms', ''],
-      ['Customer photo', 'Try it on', 'Item'],
     ],
     scroll: 'Scroll', jump: 'Go to product: ',
   },
@@ -60,12 +60,19 @@ function stageTop(i) {
   return top + (i / (N - 1)) * (track.offsetHeight - innerHeight);
 }
 $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: root.classList.contains('rm') ? 'auto' : 'smooth' }));
+/* #urun bağlantıları: 3B kipte sahneler üst üste durur, bu yüzden hedef kaydırma konumundan hesaplanır */
+function goHash(h, beh) {
+  const id = h.slice(1);
+  if (id === 'top') { scrollTo({ top: 0, behavior: beh }); return true; }
+  const i = root.classList.contains('dyn') ? stageEls.findIndex(el => el.id === id) : -1;
+  if (i < 0) return false;
+  scrollTo({ top: stageTop(i), behavior: beh }); return true;
+}
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const id = a.getAttribute('href').slice(1);
-  if (a.classList.contains('goto') && root.classList.contains('dyn')) {
-    e.preventDefault(); scrollTo({ top: stageTop(1), behavior: 'smooth' });
-  } else if (id === 'top') { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  const h = a.getAttribute('href');
+  if (goHash(h, root.classList.contains('rm') ? 'auto' : 'smooth')) { e.preventDefault(); if (h !== '#top') history.replaceState(null, '', h); }
 }));
+if (location.hash) { goHash(location.hash, 'auto'); addEventListener('load', () => goHash(location.hash, 'auto')); } /* tarayıcının kendi çapa kaydırması load'da gelir */
 
 if (root.classList.contains('dyn')) boot(); /* reduced-motion / WebGL yok: düz içerik */
 
@@ -84,6 +91,7 @@ async function boot() {
 function fallback() {
   root.classList.remove('dyn'); root.classList.add('nogl');
   const c = $('#gl'); if (c) c.remove();
+  const h = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView();
 }
 
 /* ======================================================================
@@ -331,7 +339,18 @@ function start(THREE) {
     return new THREE_Line(g, new LineBasicMaterial({ color, transparent: true, opacity: 0.16 }));
   }
 
-  /* --- 1 Agents OS --- */
+  /* --- 1 Sesli Ajan: ahize + ses halkaları --- */
+  const SA = newSat({ key: 'ajan', r: 3.3, inc: 0.62, node: 1.0, phase: 5.2, speed: 0.044 });
+  mkPart(SA, new CapsuleGeometry(0.1, 0.8, 4, 12), 'body', [0, 0.12, 0], [0, 0.3, 0], { rot: [0, 0, Math.PI / 2] });
+  mkPart(SA, new CylinderGeometry(0.17, 0.2, 0.22, 16), 'body', [-0.46, -0.06, 0], [-0.8, -0.6, 0]);
+  mkPart(SA, new CylinderGeometry(0.17, 0.2, 0.22, 16), 'body', [0.46, -0.06, 0], [0.8, -0.6, 0]);
+  mkPart(SA, new TorusGeometry(0.3, 0.014, 6, 40), 'body', [0.46, -0.28, 0], [0.8, -1.0, 0], { rot: [Math.PI / 2, 0, 0], grow: 1.2 });
+  mkPart(SA, new TorusGeometry(0.44, 0.012, 6, 48), 'body', [0.46, -0.42, 0], [0.8, -1.3, 0], { rot: [Math.PI / 2, 0, 0], grow: 1.4, op: 0.7 });
+  mkPart(SA, new BoxGeometry(0.62, 0.02, 0.3), 'panel', [0, 0.46, 0], [0, 1.1, 0]);
+  SA.nodePos = [[-0.95, 0.05, 0], [-0.3, 0.05, 0.1], [0.3, 0.4, 0], [0.35, 0.02, 0], [0.3, -0.38, 0], [0.95, 0.02, 0]];
+  SA.edgeList = [[0, 1], [1, 2], [1, 3], [1, 4], [3, 5]]; SA.cam = { dist: 2.1, ang: 0.45, up: 0.3 };
+
+  /* --- 2 Agents OS --- */
   const S0 = newSat({ key: 'agentos', r: 2.35, inc: 0.42, node: 0.4, phase: 0.2, speed: 0.052 });
   mkPart(S0, new CylinderGeometry(0.34, 0.34, 0.5, 6, 1, true), 'body', [0, 0, 0], [0, 0, 0], { grow: 1.9, side: true, op: 0.7 });
   mkPart(S0, new CylinderGeometry(0.2, 0.34, 0.14, 6), 'body', [0, 0.32, 0], [0, 1, 0]);
@@ -340,9 +359,9 @@ function start(THREE) {
   mkPart(S0, new BoxGeometry(0.95, 0.025, 0.44), 'panel', [0.86, 0, 0], [1.1, 0, 0]);
   mkPart(S0, new ConeGeometry(0.18, 0.16, 16), 'body', [0, 0.52, 0], [0, 1.7, 0], { rot: [Math.PI, 0, 0] });
   S0.nodePos = [[-0.95, 0.2, 0], [-0.3, -0.25, 0.12], [0.35, 0.22, -0.1], [0.95, -0.12, 0]];
-  S0.edgeList = [[0, 1], [1, 2], [2, 3]]; S0.cam = { dist: 2.1, ang: 0.5, up: 0.38 };
+  S0.edgeList = [[0, 1], [1, 2], [2, 3]]; S0.cam = { dist: 2.1, ang: -0.5, up: 0.38 };
 
-  /* --- 2 Sesli Şef --- */
+  /* --- 3 Sesli Şef --- */
   const S1 = newSat({ key: 'sef', r: 2.7, inc: -0.55, node: 2.1, phase: 1.7, speed: 0.046 });
   mkPart(S1, new SphereGeometry(0.38, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 'body', [0, 0, 0], [0, 1, 0]);
   mkPart(S1, new SphereGeometry(0.38, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 'body', [0, 0, 0], [0, -1, 0]);
@@ -351,9 +370,9 @@ function start(THREE) {
   mkPart(S1, new CylinderGeometry(0.012, 0.012, 0.5, 6), 'body', [-0.25, 0.55, 0], [-0.7, 1.2, 0], { rot: [0, 0, 0.3] });
   mkPart(S1, new BoxGeometry(0.7, 0.02, 0.3), 'panel', [0, -0.05, 0.62], [0, 0, 1.2]);
   S1.nodePos = [[-0.9, 0.0, 0], [-0.3, 0.3, 0.1], [0.3, -0.15, -0.1], [0.9, 0.2, 0]];
-  S1.edgeList = [[0, 1], [1, 2], [2, 3], [3, 0]]; S1.cam = { dist: 2.1, ang: -0.55, up: 0.3 };
+  S1.edgeList = [[0, 1], [1, 2], [2, 3], [3, 0]]; S1.cam = { dist: 2.1, ang: 0.55, up: 0.3 };
 
-  /* --- 3 MoyMote --- */
+  /* --- 4 MoyMote --- */
   const S2 = newSat({ key: 'moymote', r: 3.0, inc: 0.2, node: 4.0, phase: 3.0, speed: 0.04 });
   mkPart(S2, new BoxGeometry(1.0, 0.62, 0.05), 'body', [0, 0.1, 0.05], [0, 0, 1]);
   mkPart(S2, new BoxGeometry(1.0, 0.62, 0.05), 'body', [0, 0.1, -0.05], [0, 0, -1]);
@@ -362,9 +381,9 @@ function start(THREE) {
   mkPart(S2, new BoxGeometry(0.6, 0.02, 0.3), 'panel', [-1.0, 0.1, 0], [-1.2, 0.2, 0]);
   mkPart(S2, new BoxGeometry(0.6, 0.02, 0.3), 'panel', [1.0, 0.1, 0], [1.2, 0.2, 0]);
   S2.nodePos = [[-0.85, 0.05, 0], [-0.2, 0.05, 0], [0.55, 0.05, 0], [0.9, 0.38, 0.05], [0.9, 0.05, 0.05], [0.9, -0.28, 0.05]];
-  S2.edgeList = [[0, 1], [1, 2], [2, 3], [2, 4], [2, 5]]; S2.cam = { dist: 2.2, ang: 0.4, up: 0.28 };
+  S2.edgeList = [[0, 1], [1, 2], [2, 3], [2, 4], [2, 5]]; S2.cam = { dist: 2.2, ang: -0.4, up: 0.28 };
 
-  /* --- 4 Sosyal medya --- */
+  /* --- 5 Sosyal medya --- */
   const S3 = newSat({ key: 'sosyal', r: 2.55, inc: -0.25, node: 5.3, phase: 4.2, speed: 0.05 });
   mkPart(S3, new IcosahedronGeometry(0.36, 0), 'body', [0, 0, 0], [0, 0, 0], { grow: 1.7, op: 0.75 });
   for (let k = 0; k < 3; k++) {
@@ -374,20 +393,10 @@ function start(THREE) {
   }
   mkPart(S3, new BoxGeometry(0.5, 0.02, 0.26), 'panel', [0, 0, 0.5], [0, 0, 1.3]);
   S3.nodePos = [[-0.95, 0.05, 0], [-0.35, 0.34, 0.05], [-0.35, -0.3, -0.05], [0.25, 0.02, 0], [0.9, 0.4, 0], [0.9, 0.02, 0], [0.9, -0.36, 0]];
-  S3.edgeList = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [3, 6]]; S3.cam = { dist: 2.1, ang: -0.4, up: 0.34 };
+  S3.edgeList = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [3, 6]]; S3.cam = { dist: 2.1, ang: 0.4, up: 0.34 };
 
-  /* --- 5 Try-On --- */
-  const S4 = newSat({ key: 'tryon', r: 3.3, inc: 0.62, node: 1.0, phase: 5.2, speed: 0.044, dashed: true });
-  mkPart(S4, new TorusGeometry(0.62, 0.03, 4, 4), 'body', [0, 0, 0], [0, 0, -0.8], { rot: [0, 0, Math.PI / 4], grow: 1.3 });
-  mkPart(S4, new CapsuleGeometry(0.17, 0.55, 4, 12), 'body', [0, 0, 0], [0, 0, 0.9], { op: 0.8 });
-  mkPart(S4, new OctahedronGeometry(0.12, 0), 'body', [-0.75, 0, 0], [-1.2, 0, 0]);
-  mkPart(S4, new OctahedronGeometry(0.12, 0), 'body', [0.75, 0, 0], [1.2, 0, 0]);
-  mkPart(S4, new BoxGeometry(0.5, 0.02, 0.24), 'panel', [0, -0.78, 0], [0, -1.3, 0.2]);
-  S4.nodePos = [[-0.85, 0.0, 0], [0, 0.12, 0.1], [0.85, -0.05, 0]];
-  S4.edgeList = [[0, 1], [1, 2]]; S4.cam = { dist: 2.1, ang: 0.45, up: 0.3 };
-
-  sats.push(S0, S1, S2, S3, S4);
-  const orbitLines = sats.map((s, i) => orbitLine(s.r, s.inc, s.node, i === 4 ? 0xffb066 : 0x8fd3ff));
+  sats.push(SA, S0, S1, S2, S3);
+  const orbitLines = sats.map(s => orbitLine(s.r, s.inc, s.node, 0x8fd3ff));
 
   /* iç yapı: çizgi + parçacık */
   const innerMatLine = () => new LineBasicMaterial({ color: 0x8fd3ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, depthTest: false });
@@ -398,12 +407,11 @@ function start(THREE) {
     const lp = []; s.edgeList.forEach(([a, b]) => { lp.push(pts[a].x, pts[a].y, pts[a].z, pts[b].x, pts[b].y, pts[b].z); });
     const lg = new BufferGeometry(); lg.setAttribute('position', new Float32BufferAttribute(lp, 3));
     s.lineMat = innerMatLine();
-    if (s.dashed) s.lineMat.color.set(0xffb066);
     s.lines = new LineSegments(lg, s.lineMat); s.lines.renderOrder = 5;
     s.inner.add(s.lines);
     /* düğümler */
     const ng = new BufferGeometry(); ng.setAttribute('position', new Float32BufferAttribute(pts.flatMap(p => [p.x, p.y, p.z]), 3));
-    s.nodeMat = new PointsMaterial({ size: 16 * pr, map: pulseTex, color: s.dashed ? 0xffc88a : 0xbfe6ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, depthTest: false, sizeAttenuation: false });
+    s.nodeMat = new PointsMaterial({ size: 16 * pr, map: pulseTex, color: 0xbfe6ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, depthTest: false, sizeAttenuation: false });
     s.nodePts = new Points(ng, s.nodeMat); s.nodePts.renderOrder = 6; s.inner.add(s.nodePts);
     /* ışık darbeleri */
     const pc = s.edgeList.length * 2;
@@ -419,14 +427,14 @@ function start(THREE) {
       hp.set(hv[i], i * 3);
     }
     const hg = new BufferGeometry(); hg.setAttribute('position', new Float32BufferAttribute(hp, 3));
-    s.haloMat = new PointsMaterial({ size: 3.2 * pr, map: dotTex, color: s.dashed ? 0xffb066 : 0x8fd3ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, sizeAttenuation: false });
+    s.haloMat = new PointsMaterial({ size: 3.2 * pr, map: dotTex, color: 0x8fd3ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, sizeAttenuation: false });
     s.halo = new Points(hg, s.haloMat); s.haloBase = hv; s.inner.add(s.halo);
   });
 
   /* ---------- HTML etiketler ---------- */
   const labelsEl = $('#labels'), nodeEl = $('#nodelabels');
   const satLabels = sats.map((s, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'satlabel' + (i === 4 ? ' soon' : '');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'satlabel';
     b.addEventListener('click', () => scrollTo({ top: stageTop(i + 1), behavior: 'smooth' }));
     labelsEl.appendChild(b); return b;
   });
@@ -610,13 +618,13 @@ function start(THREE) {
         p.mat.opacity = op; p.eg.material.opacity = 0.6 * op;
       });
       const vis = E(0.2, 0.85, st.explode);
-      st.lineMat.opacity = vis * (st.dashed ? 0.55 : 0.8);
+      st.lineMat.opacity = vis * 0.8;
       st.nodeMat.opacity = vis * 0.95; st.pulseMat.opacity = vis; st.haloMat.opacity = vis * 0.8;
       st.inner.visible = vis > 0.01;
       if (st.inner.visible) {
         const arr = st.pulsePts.geometry.attributes.position.array;
         st.pulses.forEach((p, k) => {
-          p.t += dt * p.v * (st.dashed ? 0.5 : 1); if (p.t > 1) { p.t = 0; p.e = (p.e + 1 + Math.floor(Math.random() * 2)) % st.edgeList.length; }
+          p.t += dt * p.v; if (p.t > 1) { p.t = 0; p.e = (p.e + 1 + Math.floor(Math.random() * 2)) % st.edgeList.length; }
           const [a, b] = st.edgeList[p.e], A = st.nodeV[a], B = st.nodeV[b];
           arr[k * 3] = A.x + (B.x - A.x) * p.t; arr[k * 3 + 1] = A.y + (B.y - A.y) * p.t; arr[k * 3 + 2] = A.z + (B.z - A.z) * p.t;
         });

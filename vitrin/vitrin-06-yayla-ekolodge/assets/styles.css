@@ -468,7 +468,6 @@ a:hover {
   align-items: center;
   gap: 1rem 1.4rem;
 }
-/* social proof line (sample data — see rapor PLACEHOLDER inventory) */
 .trust-line {
   display: flex;
   flex-wrap: wrap;

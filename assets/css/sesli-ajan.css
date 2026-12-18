@@ -66,3 +66,16 @@
 .ses-araclar li{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px 15px;min-width:0}
 .ses-araclar b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
 .ses-araclar span{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:13px;line-height:1.4;color:var(--dim2)}
+
+/* ---------- örnek görüşme videosu, dil değiştirmeli (18.12.2026) ---------- */
+.ses-izle{margin:0 auto 64px;max-width:1040px}
+.ses-diller{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.ses-diller[hidden]{display:none}
+.ses-dil{min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#d4dcee;
+  font:600 16px/1.2 'Space Grotesk',Arial,sans-serif;cursor:pointer}
+.ses-dil span{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
+.ses-dil:hover{border-color:#9fc0ff}
+.ses-dil:focus-visible{outline:3px solid #9fc0ff;outline-offset:3px}
+.ses-dil[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0c0c0f}
+.ses-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#0c0c0f;border:1px solid var(--line)}
+.ses-video-not{margin:18px 0 0;max-width:760px;font-family:'Space Grotesk',Arial,sans-serif;font-size:14.5px;line-height:1.6;color:var(--dim)}

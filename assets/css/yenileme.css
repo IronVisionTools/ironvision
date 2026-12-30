@@ -253,6 +253,7 @@ footer .marka-tools{font-size:11px}
 .zoomlu{cursor:zoom-in;position:relative}
 .zoomlu .gorsel-alt{cursor:pointer}
 .zoomlu .gorsel-alt::after{content:" · büyüt";color:var(--acc-yazi);font-weight:600}
+html[lang="en"] .zoomlu .gorsel-alt::after{content:" · enlarge"}
 .zoomlu::after{content:"BÜYÜT";position:absolute;right:12px;bottom:12px;
   font-family:'Space Grotesk',Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;
   color:#fff;background:rgba(0,0,0,.66);border:1px solid rgba(255,255,255,.28);

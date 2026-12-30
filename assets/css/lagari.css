@@ -31,3 +31,5 @@
 #lagari .lg-neden p{font-family:'Space Grotesk',Arial,sans-serif;font-size:16.5px;line-height:1.72;color:#d4dcee;margin:0;max-width:720px}
 .lg-neden a.lg-bag{color:#9fc0ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #lagari .lg-kaynak{margin:22px 0 0;font-family:'Space Grotesk',Arial,sans-serif;font-size:12px;line-height:1.6;color:var(--dim2)}
+#lagari .lg-kaynak a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#lagari .lg-kaynak a:hover{color:#fff}
